@@ -352,25 +352,25 @@
         <div class="tariff">
           <h3>Самостоятельное изучение</h3>
           <p class="muted">Для тех, кто готов разбираться в своём темпе</p>
-          <div class="price">3 000 <span>₽</span></div>
+          <div class="price">2 999 <span>₽</span></div>
           <ul>
             <li>Все 6 частей программы</li>
             <li>Ежедневный протокол восстановления</li>
             <li>Изучение в своём темпе</li>
           </ul>
-          <a class="btn ghost" id="paySelf" href="#">Купить за 3 000 ₽</a>
+          <a class="btn ghost" id="paySelf" href="#">Купить за 2 999 ₽</a>
         </div>
         <div class="tariff featured">
           <div class="badge">С поддержкой</div>
           <h3>С консультацией врача</h3>
           <p class="muted">Для тех, кому важно разобрать своё состояние со специалистом</p>
-          <div class="price">7 000 <span>₽</span></div>
+          <div class="price">6 999 <span>₽</span></div>
           <ul>
             <li>Всё из тарифа «Самостоятельное изучение»</li>
             <li class="plus">Личная консультация врача <span class="placeholder">[формат и длительность]</span></li>
             <li>Разбор вашего состояния и плана восстановления</li>
           </ul>
-          <a class="btn" id="payDoctor" href="#">Купить за 7 000 ₽</a>
+          <a class="btn" id="payDoctor" href="#">Купить за 6 999 ₽</a>
         </div>
       </div>
       <p class="tariff-note">Программа не заменяет консультацию врача и не ставит диагнозов. Если у вас есть установленные заболевания, вы принимаете препараты или состояние ухудшается — обсудите изменения режима со своим врачом.</p>
@@ -434,9 +434,9 @@
 </footer>
 
 <script>
-  // ==== ССЫЛКИ НА ОПЛАТУ: вставьте ссылки из платёжного сервиса (ЮKassa, Prodamus и т. п.) ====
-  const PAY_SELF = "";     // тариф «Самостоятельное изучение», 3 000 ₽
-  const PAY_DOCTOR = "";   // тариф «С консультацией врача», 7 000 ₽
+  // ==== ССЫЛКИ НА ОПЛАТУ: вставьте ссылки из платёжного сервиса (Т-Банк) ====
+  const PAY_SELF = "https://paylink.tbank-online.com/f585ec88-ffd5-467f-8070-0ab23c4eb131";   // «Самостоятельное изучение», 2 999 ₽
+  const PAY_DOCTOR = "https://paylink.tbank-online.com/b8de60d5-f6c9-4e40-a4a5-1014cd26e1a1"; // «С консультацией врача», 6 999 ₽
 
   [["paySelf", PAY_SELF, "self"], ["payDoctor", PAY_DOCTOR, "doctor"]].forEach(([id, url, plan]) => {
     const a = document.getElementById(id);
