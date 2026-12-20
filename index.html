@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,187 +7,296 @@
 <meta name="description" content="Проект о том, как выстроить режим, в котором нервная система успевает восстанавливаться, а сил хватает на работу, отношения и жизнь. Бесплатный тест состояния нервной системы.">
 <meta property="og:title" content="Постоянство ресурса">
 <meta property="og:description" content="Ровная энергия — это не мотивация, а ритм. Проект о восстановлении нервной системы.">
+<meta name="theme-color" content="#10150f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f6f3ee;
-    --card: #ffffff;
-    --ink: #23262b;
-    --muted: #6b6f76;
-    --line: #e5e0d8;
-    --accent: #3d6354;
-    --accent-2: #74958a;
-    --accent-soft: #e3eee9;
-    --sand: #f3ece0;
-    --radius: 20px;
-    --serif: Georgia, "PT Serif", "Times New Roman", serif;
+    --bg: #10150f;
+    --bg-2: #161d15;
+    --moss: #2a3824;
+    --olive: #77823f;
+    --cream: #ece7cd;
+    --muted: #a6ab94;
+    --lime: #dbe98a;
+    --ink: #121a12;
+    --line: rgba(236, 231, 205, .16);
+    --serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+    --sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    margin: 0; background: var(--bg); color: var(--cream);
+    font-family: var(--sans); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  a { color: var(--accent); }
+  /* зерно плёнки поверх всего сайта */
+  body::after {
+    content: ""; position: fixed; inset: -50%; z-index: 100; pointer-events: none; opacity: .13;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+  a { color: var(--lime); }
   img { max-width: 100%; display: block; }
-  .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  .narrow { max-width: 720px; }
-  section { padding: 88px 0; }
-  h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; margin: 0 0 16px; }
-  h1 { font-size: clamp(36px, 6vw, 60px); }
-  h2 { font-size: clamp(28px, 4vw, 40px); }
-  h3 { font-size: 21px; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; position: relative; }
+  .narrow { max-width: 760px; }
+  section { padding: 120px 0; position: relative; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.02; letter-spacing: -.01em; margin: 0 0 20px; }
+  h2 { font-size: clamp(40px, 6vw, 76px); }
+  h2 em, h1 em { font-style: italic; color: var(--lime); }
+  h3 { font-size: 28px; line-height: 1.15; margin-bottom: 10px; }
   p { margin: 0 0 14px; }
-  .eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent-2); font-weight: 700; margin-bottom: 14px; }
-  .lead { font-size: 21px; color: #3b3f45; }
   .muted { color: var(--muted); }
+  .lead { font-size: 20px; color: var(--cream); max-width: 560px; }
 
+  /* мелкие подписи, как на постере */
+  .cap { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+  .label { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .label .num { font-family: var(--mono); font-size: 12px; color: var(--lime); }
+  .label::after { content: ""; flex: 1; height: 1px; background: var(--line); max-width: 220px; }
+
+  .star { display: inline-block; width: 22px; height: 22px; color: var(--lime); flex: none; }
+  .star svg { width: 100%; height: 100%; display: block; }
+
+  /* кнопки-капсулы */
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
-    border: 0; border-radius: 14px; padding: 16px 28px; font: inherit; font-size: 17px; font-weight: 600;
-    background: var(--accent); color: #fff; cursor: pointer; transition: filter .15s, transform .15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
+    border: 0; border-radius: 999px; padding: 17px 30px; font: inherit; font-size: 16px; font-weight: 600;
+    background: var(--lime); color: var(--ink); cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s;
   }
-  .btn:hover { filter: brightness(1.1); }
-  .btn.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
-  .btn.light { background: #fff; color: var(--accent); }
-  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(219, 233, 138, .25); }
+  .btn.ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px rgba(236,231,205,.5); }
+  .btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--lime); color: var(--lime); }
+  .btn.dark { background: var(--ink); color: var(--cream); }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .pill { display: inline-block; border: 1px solid rgba(236,231,205,.55); border-radius: 999px; padding: 4px 18px; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--cream); }
+
+  /* размытые световые пятна */
+  .glows { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+    -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+  .hero .glows { -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .glow { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; }
+  .glow.a { width: 620px; height: 520px; background: #6e7a35; opacity: .55; }
+  .glow.b { width: 520px; height: 520px; background: #c9c37a; opacity: .22; }
+  .glow.c { width: 460px; height: 460px; background: #3d5a3a; opacity: .7; }
+  @keyframes drift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-30px) scale(1.08); } }
+  .glow { animation: drift 18s ease-in-out infinite; }
+  .glow.b { animation-duration: 24s; animation-direction: reverse; }
+  section > .container, .hero-inner { z-index: 1; }
 
   /* шапка */
-  .nav { position: sticky; top: 0; z-index: 10; background: rgba(246,243,238,.92); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color .2s; }
-  .nav.scrolled { border-color: var(--line); }
-  .nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
-  .logo { font-weight: 800; font-size: 18px; color: var(--accent); text-decoration: none; letter-spacing: -.01em; }
-  .nav-links { display: flex; gap: 26px; font-size: 15px; }
-  .nav-links a { color: var(--ink); text-decoration: none; }
-  .nav-links a:hover { color: var(--accent); }
-  .nav .btn { padding: 10px 18px; font-size: 15px; }
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  .nav.scrolled { background: rgba(16,21,15,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+  .nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+  .logo { font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--cream); text-decoration: none; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--lime); }
+  .nav .btn { padding: 10px 20px; font-size: 14px; white-space: nowrap; }
+  .logo { white-space: nowrap; }
 
-  /* первый экран */
-  .hero { padding: 72px 0 96px; }
-  .hero .container { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; }
-  .hero h1 span { color: var(--accent); }
-  .cycle { background: var(--accent); color: #fff; border-radius: 28px; padding: 36px 32px; position: relative; overflow: hidden; }
-  .cycle::after { content: ""; position: absolute; width: 260px; height: 260px; right: -90px; bottom: -110px; border-radius: 50%; border: 36px solid rgba(255,255,255,.06); }
-  .cycle .eyebrow { color: #b9d0c6; }
-  .cycle ol { list-style: none; padding: 0; margin: 18px 0 20px; counter-reset: c; }
-  .cycle li { counter-increment: c; display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.15); font-size: 19px; font-weight: 600; }
-  .cycle li::before { content: counter(c); font-size: 14px; opacity: .6; width: 16px; }
-  .cycle li small { display: block; font-weight: 400; font-size: 15px; opacity: .75; }
-  .cycle p { font-size: 15px; opacity: .85; margin: 0; position: relative; z-index: 1; }
+  /* первый экран — постер */
+  .hero { min-height: 100vh; min-height: 100svh; padding: 110px 0 40px; display: flex; flex-direction: column; overflow: hidden; }
+  .hero .glow.a { left: -160px; top: 30%; }
+  .hero .glow.b { right: -120px; top: -120px; }
+  .hero .glow.c { right: 10%; bottom: -200px; }
+  .hero-inner { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .corners { display: flex; justify-content: space-between; gap: 24px; }
+  .corners .cap:last-child { text-align: right; }
+  .title { font-family: var(--serif); font-weight: 500; line-height: .86; margin: 40px 0 34px; letter-spacing: -.02em; }
+  .title .l1 { display: block; font-size: clamp(64px, 14vw, 200px); }
+  .title .l2 { display: flex; align-items: center; justify-content: flex-end; gap: 28px; font-style: italic; font-size: clamp(64px, 14vw, 200px); color: var(--lime); margin-top: -.06em; }
+  .title .l2 .pill { font-style: normal; transform: translateY(-.4em); }
+  .hero-bottom { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+  .stars-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .stars-col i { width: 1px; height: 36px; background: linear-gradient(var(--lime), transparent); opacity: .5; }
+  .stars-col .star:nth-child(1) { width: 30px; height: 30px; }
+  .stars-col .star:nth-child(3) { width: 18px; height: 18px; }
+  .hero-foot { display: flex; justify-content: space-between; margin-top: 48px; gap: 24px; }
+
+  /* цикл — колонки с тонкими линиями */
+  .cycle { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--line); margin-top: 56px; }
+  .cycle > div { border-right: 1px solid var(--line); padding: 8px 28px 8px; }
+  .cycle .roman { font-family: var(--serif); font-style: italic; font-size: 64px; line-height: 1; color: var(--lime); }
+  .cycle .window { height: 96px; border-radius: 999px; border: 1px solid rgba(236,231,205,.4); margin: 22px 0 24px; overflow: hidden; position: relative; }
+  .cycle .window::before { content: ""; position: absolute; inset: -30%; filter: blur(18px); }
+  .cycle > div:nth-child(1) .window::before { background: radial-gradient(circle at 30% 50%, #e5ef9c, #7d8a3c 45%, #1e2a1b 80%); }
+  .cycle > div:nth-child(2) .window::before { background: radial-gradient(circle at 60% 40%, #9aa765, #3e5134 50%, #141b13 85%); }
+  .cycle > div:nth-child(3) .window::before { background: radial-gradient(circle at 50% 60%, #f0ecc8, #a9ad6c 40%, #33462d 80%); }
+  .cycle-note { margin-top: 36px; max-width: 640px; }
 
   /* узнаёте себя */
-  .quotes { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 32px; }
-  .quotes span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font-family: var(--serif); font-style: italic; font-size: 19px; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .box { background: #fff; border-radius: var(--radius); padding: 30px 28px; }
-  .box h3 { margin-bottom: 10px; }
+  .quotes { display: flex; flex-wrap: wrap; gap: 12px; margin: 40px 0 64px; }
+  .quotes span { border: 1px solid rgba(236,231,205,.4); border-radius: 999px; padding: 10px 24px; font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; }
+  .quotes span:nth-child(2n) { color: var(--lime); border-color: rgba(219,233,138,.45); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .col { border-top: 1px solid var(--line); padding-top: 26px; }
+  .col p { color: var(--muted); }
 
-  .quote-big { background: var(--sand); }
-  .quote-big blockquote { margin: 0 auto; max-width: 820px; text-align: center; font-family: var(--serif); font-size: clamp(24px, 3.2vw, 34px); line-height: 1.35; color: var(--accent); }
-  .quote-big p { text-align: center; margin-top: 22px; color: var(--muted); }
+  /* большая цитата */
+  .quote-big { padding: 160px 0; }
+  .quote-big .glow.a { left: 20%; top: 10%; width: 800px; }
+  .quote-big .glow.b { right: -100px; bottom: -150px; }
+  .quote-big blockquote { margin: 0 auto; max-width: 1000px; text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(32px, 4.6vw, 60px); line-height: 1.12; }
+  .quote-big blockquote b { font-weight: 500; font-style: normal; color: var(--lime); }
+  .quote-big .star { display: block; margin: 0 auto 32px; width: 34px; height: 34px; }
 
-  /* программа */
-  .modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
-  .module { background: #fff; border-radius: var(--radius); padding: 26px 24px; border: 1px solid var(--line); }
-  .module .num { font-size: 44px; font-weight: 800; color: var(--accent-2); line-height: 1; margin-bottom: 14px; }
-  .module h3 { font-size: 19px; margin-bottom: 8px; }
-  .module p { font-size: 16px; color: var(--muted); margin: 0; }
+  /* программа — редакционный список */
+  .modules { margin-top: 56px; border-top: 1px solid var(--line); }
+  .module { display: grid; grid-template-columns: 120px 1fr 1.3fr; gap: 32px; align-items: baseline; padding: 30px 0; border-bottom: 1px solid var(--line); transition: background .3s; }
+  .module:hover { background: linear-gradient(90deg, rgba(219,233,138,.05), transparent); }
+  .module .n { font-family: var(--serif); font-size: 72px; line-height: .8; color: var(--lime); font-style: italic; }
+  .module h3 { margin: 0; font-size: clamp(28px, 3vw, 38px); }
+  .module p { margin: 0; color: var(--muted); }
 
-  .gets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
-  .get { border-top: 3px solid var(--accent); padding-top: 14px; font-weight: 600; }
-  .get small { display: block; font-weight: 400; color: var(--muted); font-size: 15px; margin-top: 4px; }
+  .gets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 44px; }
+  .get .star { margin-bottom: 18px; }
+  .get b { display: block; font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.1; margin-bottom: 8px; }
+  .get span { color: var(--muted); font-size: 15px; }
 
-  .format { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
-  .format .box { background: var(--accent-soft); }
-  .format b { display: block; font-size: 26px; color: var(--accent); margin-bottom: 6px; }
-  .format p { font-size: 16px; margin: 0; }
+  .format { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--line); margin-top: 44px; }
+  .format > div { border-right: 1px solid var(--line); padding: 4px 28px; }
+  .format b { display: block; font-family: var(--serif); font-weight: 500; font-size: clamp(44px, 5vw, 68px); line-height: 1; color: var(--lime); margin-bottom: 12px; }
+  .format p { color: var(--muted); font-size: 15px; margin: 0; }
 
-  /* тест */
-  .test-cta { background: var(--accent); color: #fff; border-radius: 28px; padding: 52px 48px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
-  .test-cta h2 { color: #fff; }
-  .test-cta p { opacity: .9; }
+  /* тест — светлый постер-врезка */
+  .test-cta { background: var(--cream); color: var(--ink); border-radius: 36px; padding: 64px 56px; position: relative; overflow: hidden; display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; }
+  .test-cta .glow.a { background: #c9d86a; opacity: .5; right: -200px; top: -200px; width: 560px; height: 460px; }
+  .test-cta > :not(.glow) { position: relative; z-index: 1; }
+  .test-cta .cap { color: #4d5a43; }
+  .test-cta h2 { font-size: clamp(52px, 8vw, 120px); line-height: .9; margin: 20px 0 24px; }
+  .test-cta h2 em { color: #4f6a2c; }
+  .test-cta p { color: #34402f; max-width: 520px; }
   .test-facts { list-style: none; margin: 0; padding: 0; }
-  .test-facts li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.18); font-size: 17px; }
-  .test-facts b { font-size: 22px; margin-right: 8px; }
+  .test-facts li { display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(18,26,18,.18); }
+  .test-facts b { font-family: var(--serif); font-weight: 500; font-size: 44px; line-height: 1; min-width: 72px; }
+  .test-facts li:last-child { border: 0; font-size: 14px; color: #4d5a43; }
 
   /* врач */
-  .doctor { display: grid; grid-template-columns: 360px 1fr; gap: 56px; align-items: center; }
-  .photo { aspect-ratio: 4 / 5; border-radius: 24px; background: var(--sand); overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted); font-size: 15px; border: 2px dashed #d8cdb9; }
+  .doctor { display: grid; grid-template-columns: 400px 1fr; gap: 72px; align-items: center; }
+  .photo-wrap { position: relative; }
+  .photo { aspect-ratio: 4 / 5.2; border-radius: 999px 999px 28px 28px; background: radial-gradient(circle at 50% 30%, #3a4b30, #161d15 75%); overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; border: 1px dashed rgba(236,231,205,.35); }
   .photo img { width: 100%; height: 100%; object-fit: cover; }
   .photo.has-img { border: 0; }
-  .creds { list-style: none; padding: 0; margin: 20px 0; }
-  .creds li { padding: 10px 0 10px 28px; border-bottom: 1px solid var(--line); position: relative; }
-  .creds li::before { content: ""; position: absolute; left: 4px; top: 21px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-2); }
-  .placeholder { background: #fff6dc; border-radius: 4px; padding: 0 4px; }
+  .photo-wrap .star { position: absolute; right: -14px; top: 18%; width: 40px; height: 40px; }
+  .creds { list-style: none; padding: 0; margin: 28px 0; border-top: 1px solid var(--line); }
+  .creds li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: center; }
+  .creds li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); flex: none; }
+  .placeholder { background: rgba(219,233,138,.14); color: var(--lime); border-bottom: 1px dashed rgba(219,233,138,.6); padding: 0 4px; border-radius: 3px; }
 
   /* тарифы */
-  .tariffs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; max-width: 900px; }
-  .tariff { background: #fff; border-radius: 24px; padding: 34px 30px; border: 1.5px solid var(--line); display: flex; flex-direction: column; }
-  .tariff.featured { border-color: var(--accent); box-shadow: 0 16px 40px rgba(61,99,84,.14); position: relative; }
-  .badge { position: absolute; top: -13px; left: 30px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
-  .tariff h3 { font-size: 22px; margin-bottom: 4px; }
-  .price { font-size: 44px; font-weight: 800; letter-spacing: -.02em; margin: 12px 0 4px; }
-  .price span { font-size: 22px; font-weight: 600; }
-  .tariff ul { list-style: none; padding: 0; margin: 18px 0 26px; flex: 1; }
-  .tariff li { padding: 9px 0 9px 30px; position: relative; font-size: 16px; border-bottom: 1px solid #f0ece6; }
-  .tariff li::before { content: "✓"; position: absolute; left: 4px; color: var(--accent); font-weight: 800; }
+  #tariffs .glow.a { left: 40%; top: 30%; opacity: .35; }
+  .tariffs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
+  .tariff { border: 1px solid var(--line); border-radius: 32px; padding: 40px 36px; display: flex; flex-direction: column; background: rgba(22,29,21,.7); backdrop-filter: blur(6px); position: relative; }
+  .tariff.featured { border-color: rgba(219,233,138,.6); background: linear-gradient(160deg, rgba(119,130,63,.35), rgba(22,29,21,.85) 60%); }
+  .tariff .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .tariff .pill.lime { border-color: var(--lime); color: var(--lime); }
+  .tariff h3 { font-size: 36px; margin-bottom: 8px; }
+  .price { font-family: var(--serif); font-weight: 500; font-size: clamp(64px, 7vw, 92px); line-height: 1; margin: 24px 0 8px; letter-spacing: -.02em; }
+  .price span { font-size: .45em; color: var(--muted); }
+  .tariff ul { list-style: none; padding: 0; margin: 20px 0 32px; flex: 1; border-top: 1px solid var(--line); }
+  .tariff li { padding: 14px 0 14px 32px; position: relative; font-size: 16px; border-bottom: 1px solid var(--line); }
+  .tariff li::before { content: "✦"; position: absolute; left: 2px; color: var(--lime); font-size: 14px; top: 15px; }
   .tariff li.plus { font-weight: 600; }
   .tariff .btn { width: 100%; }
-  .tariff-note { font-size: 14px; color: var(--muted); margin-top: 18px; max-width: 900px; }
+  .tariff-note { font-size: 14px; color: var(--muted); margin-top: 28px; max-width: 760px; }
 
   /* отзывы */
-  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
-  .review { background: #fff; border-radius: var(--radius); padding: 26px 24px; border: 2px dashed #d8cdb9; }
-  .review p { font-family: var(--serif); font-size: 17px; }
-  .review .who { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 15px; }
-  .review .ava { width: 44px; height: 44px; border-radius: 50%; background: var(--sand); flex: 0 0 44px; }
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  .review { border: 1px dashed rgba(236,231,205,.3); border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; }
+  .review .mark { font-family: var(--serif); font-size: 72px; line-height: .6; color: var(--lime); height: 34px; }
+  .review p { font-family: var(--serif); font-size: 22px; line-height: 1.3; flex: 1; }
+  .review .who { display: flex; align-items: center; gap: 14px; margin-top: 20px; font-size: 14px; }
+  .review .ava { width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #8b9650, #243020); flex: none; }
 
   /* вопросы */
-  details { background: #fff; border-radius: 16px; padding: 4px 24px; margin-bottom: 10px; }
-  summary { cursor: pointer; font-weight: 600; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq { border-top: 1px solid var(--line); margin-top: 40px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 26px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; transition: color .2s; }
+  summary:hover { color: var(--lime); }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--accent); transition: transform .2s; }
+  summary::after { content: "✦"; font-size: 18px; color: var(--lime); transition: transform .3s; flex: none; }
   details[open] summary::after { transform: rotate(45deg); }
-  details p { color: #3b3f45; padding-bottom: 8px; }
+  details p { color: var(--muted); padding-bottom: 24px; max-width: 760px; }
 
-  .final { text-align: center; }
+  /* финал */
+  .final { text-align: center; padding: 160px 0; }
+  .final .glow.a { left: 50%; top: 50%; margin: -260px 0 0 -310px; }
+  .final h2 { font-size: clamp(44px, 7vw, 100px); max-width: 1000px; margin: 0 auto 24px; }
   .final .btns { justify-content: center; }
 
-  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 14px; color: var(--muted); }
-  footer .container { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; }
-  footer a { color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 48px 0 56px; font-size: 14px; color: var(--muted); }
+  footer .container { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+  footer a { color: var(--cream); }
+  footer .logo { display: inline-block; margin-bottom: 12px; }
 
-  @media (max-width: 900px) {
-    section { padding: 64px 0; }
-    .hero { padding: 40px 0 64px; }
-    .hero .container, .two, .doctor, .test-cta { grid-template-columns: 1fr; }
-    .doctor { gap: 32px; }
-    .photo { max-width: 360px; }
-    .modules, .reviews { grid-template-columns: 1fr 1fr; }
-    .gets { grid-template-columns: 1fr 1fr; }
+  /* появление при прокрутке */
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .glow { animation: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 960px) {
+    section { padding: 88px 0; }
     .nav-links { display: none; }
-    .test-cta { padding: 36px 26px; }
+    .two, .doctor, .test-cta { grid-template-columns: 1fr; }
+    .doctor { gap: 48px; }
+    .photo-wrap { max-width: 360px; }
+    .module { grid-template-columns: 80px 1fr; }
+    .module p { grid-column: 2; }
+    .gets { grid-template-columns: 1fr 1fr; }
+    .reviews, .tariffs { grid-template-columns: 1fr; }
+    .test-cta { padding: 48px 32px; }
   }
   @media (max-width: 640px) {
-    body { font-size: 17px; }
-    .modules, .reviews, .format, .tariffs, .gets { grid-template-columns: 1fr; }
-    .tariffs { gap: 28px; }
-    footer .container { grid-template-columns: 1fr; }
+    body { font-size: 16px; }
+    .container { padding: 0 20px; }
+    section { padding: 72px 0; }
+    .hero { padding-top: 92px; }
+    .logo { font-size: 20px; }
+    .nav .btn { padding: 9px 16px; font-size: 13px; }
+    .corners .cap:last-child { display: none; }
+    .title { margin: 28px 0 26px; }
+    .title .l2 { gap: 14px; }
+    .title .l2 .pill { display: none; }
+    .hero-bottom { grid-template-columns: 1fr; }
+    .stars-col { display: none; }
+    .hero-foot .cap:last-child { display: none; }
+    .lead { font-size: 18px; }
     .btns .btn { width: 100%; }
-    .lead { font-size: 19px; }
+    .cycle, .format { grid-template-columns: 1fr; border-left: 0; }
+    .cycle > div, .format > div { border-right: 0; border-top: 1px solid var(--line); padding: 24px 0; }
+    .gets { grid-template-columns: 1fr; gap: 28px; }
+    .module { grid-template-columns: 56px 1fr; gap: 18px; padding: 24px 0; }
+    .module .n { font-size: 52px; }
+    .test-cta { padding: 40px 24px; border-radius: 28px; gap: 28px; }
+    .tariff { padding: 32px 24px; border-radius: 26px; }
+    .quote-big, .final { padding: 104px 0; }
+    footer .container { grid-template-columns: 1fr; }
   }
 </style>
+<script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 <body>
 
 <!-- =====================================================================
-     ЧТО ЗАМЕНИТЬ ПЕРЕД ЗАПУСКОМ (всё, что выделено жёлтым на странице):
+     ЧТО ЗАМЕНИТЬ ПЕРЕД ЗАПУСКОМ (всё, что выделено салатовым пунктиром):
      1. Фото врача: положите файл в папку img под именем doctor.jpg
      2. Имя, специализация, опыт врача — блок id="doctor"
      3. Ссылки на оплату — PAY_SELF и PAY_DOCTOR в самом конце файла
      4. Отзывы — блок id="reviews"
      5. Контакты и реквизиты — подвал (footer)
      ===================================================================== -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z"/></symbol>
+</svg>
 
 <header class="nav" id="nav">
   <div class="container">
@@ -207,45 +316,68 @@
 
   <!-- Первый экран -->
   <section class="hero">
-    <div class="container">
-      <div>
-        <div class="eyebrow">Проект о нервной системе и восстановлении</div>
-        <h1>Ровная энергия — это не мотивация, <span>а&nbsp;ритм</span></h1>
-        <p class="lead">Как выстроить свой режим так, чтобы нервная система успевала восстанавливаться, а сил хватало на работу, отношения и жизнь — каждый день, а не только после отпуска.</p>
-        <div class="btns">
-          <a class="btn" href="#tariffs">Выбрать тариф</a>
-          <a class="btn ghost" href="test/index.html">Бесплатный тест — 7 минут</a>
+    <div class="glows"><div class="glow a"></div><div class="glow b"></div><div class="glow c"></div></div>
+    <div class="container hero-inner">
+      <div class="corners">
+        <div class="cap">Проект о нервной системе<br>и восстановлении</div>
+        <div class="cap">Ритм · сон · питание<br>эмоции · ежедневный протокол</div>
+      </div>
+      <h1 class="title">
+        <span class="l1">Постоянство</span>
+        <span class="l2"><span class="pill">ровная энергия</span>ресурса</span>
+      </h1>
+      <div class="hero-bottom">
+        <div>
+          <p class="lead">Ровная энергия — это не мотивация, а ритм. Как выстроить свой режим так, чтобы нервная система успевала восстанавливаться, а сил хватало на работу, отношения и жизнь — каждый день, а не только после отпуска.</p>
+          <div class="btns">
+            <a class="btn" href="#tariffs">Выбрать тариф</a>
+            <a class="btn ghost" href="test/index.html">Бесплатный тест — 7 минут</a>
+          </div>
+        </div>
+        <div class="stars-col" aria-hidden="true">
+          <span class="star"><svg><use href="#star"/></svg></span><i></i>
+          <span class="star"><svg><use href="#star"/></svg></span><i></i>
+          <span class="star"><svg><use href="#star"/></svg></span>
         </div>
       </div>
-      <div class="cycle">
-        <div class="eyebrow">Как работает нервная система</div>
-        <ol>
-          <li><span>Возбуждение<small>Появился стимул — мобилизовались</small></span></li>
-          <li><span>Торможение<small>Стимул прошёл — затормозились</small></span></li>
-          <li><span>Восстановление<small>Тело отдохнуло, ресурсы вернулись</small></span></li>
-        </ol>
-        <p>В современном ритме между стимулами нет пауз. Цикл не замыкается — и ресурс уходит быстрее, чем возвращается.</p>
+      <div class="hero-foot">
+        <div class="cap">↓ Листайте</div>
+        <div class="cap">Ресурс возвращается не от силы воли,<br>а от условий</div>
       </div>
     </div>
   </section>
 
-  <!-- Узнаёте себя -->
-  <section style="padding-top:0">
+  <!-- Цикл -->
+  <section style="padding-top:64px">
     <div class="container">
-      <div class="narrow">
-        <div class="eyebrow">Узнаёте себя?</div>
-        <h2>Истощение редко выглядит как болезнь. Чаще — как фон</h2>
-        <p>Утро начинается с уведомлений. Дорога — подкаст или лента. День — чаты, звонки, переключения. Вечер — сериал и ещё час телефона в кровати. Возбуждение копится, торможение не включается, тело не восстанавливается. В какой-то момент это становится нормой, и изнутри ощущается так:</p>
+      <div class="label reveal"><span class="num">( 01 )</span><span class="cap">Как работает нервная система</span></div>
+      <h2 class="reveal">Три фазы. <em>Одна</em> из них&nbsp;выпадает</h2>
+      <div class="cycle reveal">
+        <div><div class="roman">I</div><div class="window"></div><h3>Возбуждение</h3><p class="muted">Появился стимул — система мобилизовалась.</p></div>
+        <div><div class="roman">II</div><div class="window"></div><h3>Торможение</h3><p class="muted">Стимул прошёл — система затормозилась.</p></div>
+        <div><div class="roman">III</div><div class="window"></div><h3>Восстановление</h3><p class="muted">Тело отдохнуло, ресурсы вернулись.</p></div>
       </div>
-      <div class="quotes">
+      <p class="cycle-note lead reveal">В современном ритме между стимулами нет пауз. Цикл не замыкается — и ресурс уходит быстрее, чем возвращается.</p>
+    </div>
+  </section>
+
+  <!-- Узнаёте себя -->
+  <section style="padding-top:40px">
+    <div class="container">
+      <div class="label reveal"><span class="num">( 02 )</span><span class="cap">Узнаёте себя?</span></div>
+      <div class="narrow reveal">
+        <h2>Истощение редко выглядит как болезнь. <em>Чаще — как фон</em></h2>
+        <p class="muted">Утро начинается с уведомлений. Дорога — подкаст или лента. День — чаты, звонки, переключения. Вечер — сериал и ещё час телефона в кровати. Возбуждение копится, торможение не включается, тело не восстанавливается. В какой-то момент это становится нормой, и изнутри ощущается так:</p>
+      </div>
+      <div class="quotes reveal">
         <span>«нет сил»</span><span>«не справляюсь»</span><span>«ничего не хочу»</span><span>«всё бесит»</span><span>«я какая-то хрупкая»</span>
       </div>
-      <div class="two">
-        <div class="box">
+      <div class="two reveal">
+        <div class="col">
           <h3>Почему психолог и коуч не помогли</h3>
           <p>Глубокая психологическая работа сама по себе даёт нагрузку, и для неё нужен ресурс. Когда его нет, после первых сессий наступает провал и мысль «значит, и это не работает». На самом деле работа шла не на том этаже: не хватало базы.</p>
         </div>
-        <div class="box">
+        <div class="col">
           <h3>Почему не помогли ретрит и гаджеты</h3>
           <p>У организма нет кнопки «всё хорошо». Внутренний комфорт не покупается — ни путешествием, ни идеальной едой, ни приложением для медитации. Он собирается из предсказуемости режима и среды. И эта предсказуемость не стоит денег — она требует регулярности.</p>
         </div>
@@ -254,49 +386,51 @@
   </section>
 
   <section class="quote-big">
-    <div class="container">
-      <blockquote>Постоянство ресурса — это не набор лайфхаков. Это регулярность и стабильность: результат предсказуемости среды и режима, который вы выстраиваете для себя сами.</blockquote>
+    <div class="glows"><div class="glow a"></div><div class="glow b"></div></div>
+    <div class="container reveal">
+      <span class="star"><svg><use href="#star"/></svg></span>
+      <blockquote><b>Постоянство ресурса</b> — это не набор лайфхаков. Это регулярность и стабильность: результат предсказуемости среды и режима, который вы выстраиваете для себя сами.</blockquote>
     </div>
   </section>
 
   <!-- Программа -->
   <section id="program">
     <div class="container">
-      <div class="narrow">
-        <div class="eyebrow">Программа</div>
-        <h2>Шесть частей. Порядок не случайный</h2>
+      <div class="label reveal"><span class="num">( 03 )</span><span class="cap">Программа</span></div>
+      <div class="narrow reveal">
+        <h2>Шесть частей. <em>Порядок не&nbsp;случайный</em></h2>
         <p class="muted">Сначала — как устроена нервная система, чтобы честно посмотреть на своё состояние. Потом физиологическая база. Потом эмоции. В конце — всё собирается в простой план на каждый день.</p>
       </div>
       <div class="modules">
-        <div class="module"><div class="num">0</div><h3>Введение</h3><p>Для кого это, почему «постоянство ресурса» и как не попасть в маркетинговую ловушку индустрии благополучия.</p></div>
-        <div class="module"><div class="num">1</div><h3>Как это устроено</h3><p>Цикл «возбуждение — торможение — восстановление», что такое истощение и как увидеть своё состояние без самообмана.</p></div>
-        <div class="module"><div class="num">2</div><h3>Сон и биоритмы</h3><p>Не «здоровый образ жизни» в скучной упаковке, а конкретные сигналы, которыми вы говорите телу, что можно отдыхать.</p></div>
-        <div class="module"><div class="num">3</div><h3>Питание</h3><p>Как еда работает на ровную энергию в течение дня — или против неё.</p></div>
-        <div class="module"><div class="num">4</div><h3>Эмоции и состояния</h3><p>Почему «прорабатывать» эмоции обычно не работает и что работает на самом деле.</p></div>
-        <div class="module"><div class="num">5</div><h3>Ежедневный протокол</h3><p>Сборка всего в простой план на каждый день, который реально держать.</p></div>
+        <div class="module reveal"><div class="n">0</div><h3>Введение</h3><p>Для кого это, почему «постоянство ресурса» и как не попасть в маркетинговую ловушку индустрии благополучия.</p></div>
+        <div class="module reveal"><div class="n">1</div><h3>Как это устроено</h3><p>Цикл «возбуждение — торможение — восстановление», что такое истощение и как увидеть своё состояние без самообмана.</p></div>
+        <div class="module reveal"><div class="n">2</div><h3>Сон и биоритмы</h3><p>Не «здоровый образ жизни» в скучной упаковке, а конкретные сигналы, которыми вы говорите телу, что можно отдыхать.</p></div>
+        <div class="module reveal"><div class="n">3</div><h3>Питание</h3><p>Как еда работает на ровную энергию в течение дня — или против неё.</p></div>
+        <div class="module reveal"><div class="n">4</div><h3>Эмоции и состояния</h3><p>Почему «прорабатывать» эмоции обычно не работает и что работает на самом деле.</p></div>
+        <div class="module reveal"><div class="n">5</div><h3>Ежедневный протокол</h3><p>Сборка всего в простой план на каждый день, который реально держать.</p></div>
       </div>
 
-      <div style="margin-top:72px" class="narrow">
-        <div class="eyebrow">Что вы получите</div>
-        <h2>Когда база есть, мозг и тело начинают работать как положено</h2>
-        <p class="muted">Не потому, что вы себя замотивировали, а потому, что им наконец дали нормальные условия.</p>
+      <div style="margin-top:120px" class="narrow reveal">
+        <div class="label"><span class="num">( 04 )</span><span class="cap">Что вы получите</span></div>
+        <h2>Когда база есть, <em>тело работает как положено</em></h2>
+        <p class="muted">Не потому, что вы себя замотивировали, а потому, что ему наконец дали нормальные условия.</p>
       </div>
-      <div class="gets">
-        <div class="get">Ровная энергия<small>без подъёмов на кофе и провалов к вечеру</small></div>
-        <div class="get">Устойчивость к стрессу<small>нагрузка не выбивает из колеи на дни</small></div>
-        <div class="get">Ясность в голове<small>концентрация и память возвращаются</small></div>
-        <div class="get">Ресурс на жизнь<small>на отношения, дело и интерес</small></div>
+      <div class="gets reveal">
+        <div class="get"><span class="star"><svg><use href="#star"/></svg></span><b>Ровная энергия</b><span>без подъёмов на кофе и провалов к вечеру</span></div>
+        <div class="get"><span class="star"><svg><use href="#star"/></svg></span><b>Устойчивость к стрессу</b><span>нагрузка не выбивает из колеи на дни</span></div>
+        <div class="get"><span class="star"><svg><use href="#star"/></svg></span><b>Ясность в голове</b><span>концентрация и память возвращаются</span></div>
+        <div class="get"><span class="star"><svg><use href="#star"/></svg></span><b>Ресурс на жизнь</b><span>на отношения, дело и интерес</span></div>
       </div>
 
-      <div style="margin-top:72px" class="narrow">
-        <div class="eyebrow">Формат</div>
-        <h2>Только вы, ваше тело и ваша среда</h2>
+      <div style="margin-top:120px" class="narrow reveal">
+        <div class="label"><span class="num">( 05 )</span><span class="cap">Формат</span></div>
+        <h2>Только вы, ваше тело <em>и ваша среда</em></h2>
         <p class="muted">Нет видеоуроков — есть текст, который вы разбираете сами, чтобы мозг включался в процесс. Нет приложений, которые следят за режимом. Нет сообществ, где нужно отчитываться.</p>
       </div>
-      <div class="format">
-        <div class="box"><b>1 вечер</b><p>чтобы прочитать всё подряд</p></div>
-        <div class="box"><b>3–4 недели</b><p>регулярности до заметных изменений самочувствия</p></div>
-        <div class="box"><b>0 ₽</b><p>стоит сама предсказуемость режима — нужна только регулярность</p></div>
+      <div class="format reveal">
+        <div><b>1 вечер</b><p>чтобы прочитать всё подряд</p></div>
+        <div><b>3–4 недели</b><p>регулярности до заметных изменений самочувствия</p></div>
+        <div><b>0 ₽</b><p>стоит сама предсказуемость режима — нужна только регулярность</p></div>
       </div>
     </div>
   </section>
@@ -304,12 +438,13 @@
   <!-- Тест -->
   <section style="padding-top:0">
     <div class="container">
-      <div class="test-cta">
+      <div class="test-cta reveal">
+        <div class="glow a"></div>
         <div>
-          <div class="eyebrow" style="color:#b9d0c6">Бесплатно</div>
-          <h2>С чего начать именно вам?</h2>
-          <p>Пройдите тест на состояние нервной системы. Он покажет уровень истощения, в каком режиме сейчас работает ваша система и что стоит сделать в первую очередь.</p>
-          <div class="btns"><a class="btn light" href="test/index.html">Пройти тест</a></div>
+          <div class="cap">( Бесплатно ) · Тест на состояние нервной системы</div>
+          <h2>С чего начать <em>именно вам?</em></h2>
+          <p>Тест покажет уровень истощения, в каком режиме сейчас работает ваша нервная система и что стоит сделать в первую очередь.</p>
+          <div class="btns"><a class="btn dark" href="test/index.html">Пройти тест →</a></div>
         </div>
         <ul class="test-facts">
           <li><b>36</b> вопросов</li>
@@ -322,13 +457,16 @@
   </section>
 
   <!-- Врач -->
-  <section id="doctor" style="background:#fff">
+  <section id="doctor">
     <div class="container doctor">
-      <div class="photo" id="photo">
-        <img src="img/doctor.jpg" alt="Фото врача" onload="this.parentNode.classList.add('has-img')" onerror="this.remove(); document.getElementById('photo').insertAdjacentHTML('beforeend','<span>Место для фото врача<br><small>img/doctor.jpg</small></span>')">
+      <div class="photo-wrap reveal">
+        <div class="photo" id="photo">
+          <img src="img/doctor.jpg" alt="Фото врача" onload="this.parentNode.classList.add('has-img')" onerror="this.remove(); document.getElementById('photo').insertAdjacentHTML('beforeend','<span>Место для фото врача<br>img/doctor.jpg</span>')">
+        </div>
+        <span class="star"><svg><use href="#star"/></svg></span>
       </div>
-      <div>
-        <div class="eyebrow">Проект сделан вместе с врачом</div>
+      <div class="reveal">
+        <div class="label"><span class="num">( 06 )</span><span class="cap">Проект сделан вместе с врачом</span></div>
         <h2><span class="placeholder">[Имя Фамилия врача]</span></h2>
         <p class="lead"><span class="placeholder">[Специализация]</span></p>
         <ul class="creds">
@@ -343,13 +481,13 @@
 
   <!-- Тарифы -->
   <section id="tariffs">
+    <div class="glows"><div class="glow a"></div></div>
     <div class="container">
-      <div class="narrow">
-        <div class="eyebrow">Тарифы</div>
-        <h2>Выберите формат</h2>
-      </div>
+      <div class="label reveal"><span class="num">( 07 )</span><span class="cap">Тарифы</span></div>
+      <h2 class="reveal">Выберите <em>формат</em></h2>
       <div class="tariffs">
-        <div class="tariff">
+        <div class="tariff reveal">
+          <div class="top"><span class="pill">Тариф I</span><span class="cap">в своём темпе</span></div>
           <h3>Самостоятельное изучение</h3>
           <p class="muted">Для тех, кто готов разбираться в своём темпе</p>
           <div class="price">2 999 <span>₽</span></div>
@@ -360,8 +498,8 @@
           </ul>
           <a class="btn ghost" id="paySelf" href="#">Купить за 2 999 ₽</a>
         </div>
-        <div class="tariff featured">
-          <div class="badge">С поддержкой</div>
+        <div class="tariff featured reveal">
+          <div class="top"><span class="pill lime">Тариф II</span><span class="cap" style="color:var(--lime)">✦ С поддержкой</span></div>
           <h3>С консультацией врача</h3>
           <p class="muted">Для тех, кому важно разобрать своё состояние со специалистом</p>
           <div class="price">6 999 <span>₽</span></div>
@@ -373,21 +511,19 @@
           <a class="btn" id="payDoctor" href="#">Купить за 6 999 ₽</a>
         </div>
       </div>
-      <p class="tariff-note">Программа не заменяет консультацию врача и не ставит диагнозов. Если у вас есть установленные заболевания, вы принимаете препараты или состояние ухудшается — обсудите изменения режима со своим врачом.</p>
+      <p class="tariff-note reveal">Программа не заменяет консультацию врача и не ставит диагнозов. Если у вас есть установленные заболевания, вы принимаете препараты или состояние ухудшается — обсудите изменения режима со своим врачом.</p>
     </div>
   </section>
 
   <!-- Отзывы -->
-  <section id="reviews" style="background:#fff">
+  <section id="reviews">
     <div class="container">
-      <div class="narrow">
-        <div class="eyebrow">Отзывы</div>
-        <h2>Что говорят участники</h2>
-      </div>
+      <div class="label reveal"><span class="num">( 08 )</span><span class="cap">Отзывы</span></div>
+      <h2 class="reveal">Что говорят <em>участники</em></h2>
       <div class="reviews">
-        <div class="review"><p><span class="placeholder">[Текст отзыва. Лучше всего работают конкретные изменения: «стала засыпать за 15 минут», «перестала проваливаться к четырём часам дня».]</span></p><div class="who"><div class="ava"></div><div><b>[Имя]</b><br><span class="muted">[возраст или род занятий]</span></div></div></div>
-        <div class="review"><p><span class="placeholder">[Текст отзыва]</span></p><div class="who"><div class="ava"></div><div><b>[Имя]</b><br><span class="muted">[возраст или род занятий]</span></div></div></div>
-        <div class="review"><p><span class="placeholder">[Текст отзыва]</span></p><div class="who"><div class="ava"></div><div><b>[Имя]</b><br><span class="muted">[возраст или род занятий]</span></div></div></div>
+        <div class="review reveal"><div class="mark">“</div><p><span class="placeholder">[Текст отзыва. Лучше всего работают конкретные изменения: «стала засыпать за 15 минут», «перестала проваливаться к четырём часам дня».]</span></p><div class="who"><div class="ava"></div><div><b>[Имя]</b><br><span class="muted">[возраст или род занятий]</span></div></div></div>
+        <div class="review reveal"><div class="mark">“</div><p><span class="placeholder">[Текст отзыва]</span></p><div class="who"><div class="ava"></div><div><b>[Имя]</b><br><span class="muted">[возраст или род занятий]</span></div></div></div>
+        <div class="review reveal"><div class="mark">“</div><p><span class="placeholder">[Текст отзыва]</span></p><div class="who"><div class="ava"></div><div><b>[Имя]</b><br><span class="muted">[возраст или род занятий]</span></div></div></div>
       </div>
     </div>
   </section>
@@ -395,20 +531,24 @@
   <!-- Вопросы -->
   <section id="faq">
     <div class="container narrow">
-      <div class="eyebrow">Вопросы</div>
-      <h2>Частые вопросы</h2>
-      <details><summary>Чем это отличается от курса или марафона?</summary><p>Здесь нет видеоуроков, домашних заданий и чатов, где нужно отчитываться. Это текст, который вы читаете и разбираете сами, и простой ежедневный протокол. Задача — не держать вас в программе, а дать понимание и режим, который работает без внешнего контроля.</p></details>
-      <details><summary>Сколько времени это займёт?</summary><p>Прочитать всё можно за вечер. Внедрять — постепенно: заметные изменения самочувствия обычно появляются через три-четыре недели регулярности.</p></details>
-      <details><summary>Мне подойдёт, если у меня есть диагноз или я принимаю препараты?</summary><p>Программа не заменяет лечение. Если у вас есть установленные заболевания, вы принимаете препараты или состояние ухудшается, обсудите изменения режима со своим врачом. Если сомневаетесь, выбирайте тариф с консультацией.</p></details>
-      <details><summary>С чего начать, если не понимаю, насколько всё серьёзно?</summary><p>С бесплатного теста. Он покажет уровень истощения и профиль вашего состояния, а если показатели высокие — прямо скажет, что стоит дойти до специалиста. <a href="test/index.html">Пройти тест</a></p></details>
-      <details><summary>Как я получу доступ после оплаты?</summary><p><span class="placeholder">[Опишите: письмо со ссылкой на материалы, Telegram-бот или личный кабинет; через сколько приходит доступ.]</span></p></details>
-      <details><summary>Можно ли вернуть деньги?</summary><p><span class="placeholder">[Условия возврата.]</span></p></details>
+      <div class="label reveal"><span class="num">( 09 )</span><span class="cap">Вопросы</span></div>
+      <h2 class="reveal">Частые <em>вопросы</em></h2>
+      <div class="faq reveal">
+        <details><summary>Чем это отличается от курса или марафона?</summary><p>Здесь нет видеоуроков, домашних заданий и чатов, где нужно отчитываться. Это текст, который вы читаете и разбираете сами, и простой ежедневный протокол. Задача — не держать вас в программе, а дать понимание и режим, который работает без внешнего контроля.</p></details>
+        <details><summary>Сколько времени это займёт?</summary><p>Прочитать всё можно за вечер. Внедрять — постепенно: заметные изменения самочувствия обычно появляются через три-четыре недели регулярности.</p></details>
+        <details><summary>Мне подойдёт, если у меня есть диагноз или я принимаю препараты?</summary><p>Программа не заменяет лечение. Если у вас есть установленные заболевания, вы принимаете препараты или состояние ухудшается, обсудите изменения режима со своим врачом. Если сомневаетесь, выбирайте тариф с консультацией.</p></details>
+        <details><summary>С чего начать, если не понимаю, насколько всё серьёзно?</summary><p>С бесплатного теста. Он покажет уровень истощения и профиль вашего состояния, а если показатели высокие — прямо скажет, что стоит дойти до специалиста. <a href="test/index.html">Пройти тест</a></p></details>
+        <details><summary>Как я получу доступ после оплаты?</summary><p><span class="placeholder">[Опишите: письмо со ссылкой на материалы, Telegram-бот или личный кабинет; через сколько приходит доступ.]</span></p></details>
+        <details><summary>Можно ли вернуть деньги?</summary><p><span class="placeholder">[Условия возврата.]</span></p></details>
+      </div>
     </div>
   </section>
 
-  <section class="final" style="padding-top:24px">
-    <div class="container narrow">
-      <h2>Ресурс возвращается не от силы воли, а от условий</h2>
+  <section class="final">
+    <div class="glows"><div class="glow a"></div></div>
+    <div class="container reveal">
+      <span class="star" style="width:34px;height:34px;margin-bottom:28px"><svg><use href="#star"/></svg></span>
+      <h2>Ресурс возвращается не от силы воли, <em>а от условий</em></h2>
       <p class="muted">Создайте их для себя.</p>
       <div class="btns">
         <a class="btn" href="#tariffs">Выбрать тариф</a>
@@ -421,7 +561,7 @@
 <footer>
   <div class="container">
     <div>
-      <p><b>Постоянство ресурса</b></p>
+      <a class="logo" href="#top">Постоянство ресурса</a>
       <p>Материалы проекта носят информационный характер, не являются медицинской услугой, не ставят диагнозов и не заменяют консультацию врача.</p>
       <p><span class="placeholder">[ИП или самозанятый: ФИО, ИНН]</span></p>
     </div>
@@ -434,7 +574,7 @@
 </footer>
 
 <script>
-  // ==== ССЫЛКИ НА ОПЛАТУ: вставьте ссылки из платёжного сервиса (Т-Банк) ====
+  // ==== ССЫЛКИ НА ОПЛАТУ (Т-Банк) ====
   const PAY_SELF = "https://paylink.tbank-online.com/f585ec88-ffd5-467f-8070-0ab23c4eb131";   // «Самостоятельное изучение», 2 999 ₽
   const PAY_DOCTOR = "https://paylink.tbank-online.com/b8de60d5-f6c9-4e40-a4a5-1014cd26e1a1"; // «С консультацией врача», 6 999 ₽
 
@@ -449,7 +589,17 @@
   });
 
   const nav = document.getElementById("nav");
-  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 20);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // плавное появление блоков при прокрутке
+  const els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add("in"));
 </script>
 </body>
 </html>
