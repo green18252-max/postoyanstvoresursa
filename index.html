@@ -202,6 +202,7 @@
   .tariff li::before { content: "✦"; position: absolute; left: 2px; color: var(--lime); font-size: 14px; top: 15px; }
   .tariff li.plus { font-weight: 600; }
   .tariff .btn { width: 100%; }
+  .pay-note { margin: 12px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
   .tariff-note { font-size: 14px; color: var(--muted); margin-top: 28px; max-width: 760px; }
 
   /* отзывы */
@@ -232,6 +233,45 @@
   footer .container { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
   footer a { color: var(--cream); }
   footer .logo { display: inline-block; margin-bottom: 12px; }
+
+  /* v3: новые блоки */
+  .three { margin-top: 72px; }
+  .three { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .gets { grid-template-columns: repeat(5, 1fr); gap: 28px; }
+  .get b { font-size: 26px; }
+  .under-btn { font-size: 14px; color: #4d5a43 !important; margin-top: 14px; }
+  .doc-text { border-left: 1px solid rgba(219,233,138,.5); padding-left: 24px; margin-top: 8px; }
+  .doc-text p { font-family: var(--serif); font-size: 21px; line-height: 1.4; color: var(--cream); }
+  .review .shot { aspect-ratio: 4 / 3; border-radius: 18px; border: 1px dashed rgba(236,231,205,.3); margin-bottom: 22px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .review .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .review .shot.has-img { border: 0; }
+  .review .shot.has-img span { display: none; }
+  .review p { font-size: 21px; }
+  .rule-out { list-style: none; padding: 0; margin: 40px 0 48px; columns: 2; column-gap: 56px; border-top: 1px solid var(--line); }
+  .rule-out li { break-inside: avoid; padding: 16px 0 16px 30px; border-bottom: 1px solid var(--line); position: relative; }
+  .rule-out li::before { content: "✦"; position: absolute; left: 2px; top: 17px; color: var(--lime); font-size: 14px; }
+  .red-flags { border: 1px solid rgba(231,154,92,.55); background: linear-gradient(160deg, rgba(231,154,92,.1), rgba(22,29,21,.4) 70%); border-radius: 28px; padding: 34px 36px; }
+  .red-flags .cap { color: #f0b98a; margin-bottom: 14px; }
+  .red-flags p { font-family: var(--serif); font-size: clamp(22px, 2.3vw, 28px); line-height: 1.35; margin: 0; }
+  .red-flags p.psy { font-family: var(--sans); font-size: 16px; color: var(--muted); margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .closing { font-family: var(--serif); font-size: clamp(24px, 2.8vw, 34px); line-height: 1.3; max-width: 900px; margin-top: 48px; }
+  .closing em { color: var(--lime); }
+  .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 8px; }
+  .tariff h3 { margin-bottom: 0; }
+  @media (max-width: 1100px) { .gets { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 960px) {
+    .three, .price-grid { grid-template-columns: 1fr; }
+    .three { gap: 0; }
+    .three .col { padding-bottom: 20px; }
+    .gets { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .gets { grid-template-columns: 1fr; }
+    .rule-out { columns: 1; }
+    .red-flags { padding: 26px 22px; border-radius: 22px; }
+    .three { margin-top: 48px; }
+    .doc-text { padding-left: 18px; }
+  }
 
   /* появление при прокрутке */
   .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s ease; }
@@ -288,9 +328,9 @@
 <!-- =====================================================================
      ЧТО ЗАМЕНИТЬ ПЕРЕД ЗАПУСКОМ (всё, что выделено салатовым пунктиром):
      1. Фото врача: положите файл в папку img под именем doctor.jpg
-     2. Имя, специализация, опыт врача — блок id="doctor"
-     3. Ссылки на оплату — PAY_SELF и PAY_DOCTOR в самом конце файла
-     4. Отзывы — блок id="reviews"
+     2. Специальность, образование врача — блок id="doctor"; скриншоты отзывов — img/review-1.jpg и img/review-2.jpg
+     3. Ссылка на оплату — PAY_URL в самом конце файла
+     4. Перед публикацией отзывов нужно письменное согласие авторов
      5. Контакты и реквизиты — подвал (footer)
      ===================================================================== -->
 
@@ -304,8 +344,8 @@
     <nav class="nav-links">
       <a href="#program">Программа</a>
       <a href="#doctor">Врач</a>
-      <a href="#tariffs">Тарифы</a>
       <a href="#reviews">Отзывы</a>
+      <a href="#price">Стоимость</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <a class="btn" href="test/index.html">Пройти тест</a>
@@ -324,14 +364,14 @@
       </div>
       <h1 class="title">
         <span class="l1">Постоянство</span>
-        <span class="l2"><span class="pill">ровная энергия</span>ресурса</span>
+        <span class="l2"><span class="pill">проснуться не уставшей</span>ресурса</span>
       </h1>
       <div class="hero-bottom">
         <div>
-          <p class="lead">Ровная энергия — это не мотивация, а ритм. Как выстроить свой режим так, чтобы нервная система успевала восстанавливаться, а сил хватало на работу, отношения и жизнь — каждый день, а не только после отпуска.</p>
+          <p class="lead">Ровная энергия — это не случайность, а результат здорового ритма и режима. Как выстроить свой режим так, чтобы нервная система успевала восстанавливаться, а сил хватало на работу, отношения и жизнь каждый день, а не только после отпуска.</p>
           <div class="btns">
-            <a class="btn" href="#tariffs">Выбрать тариф</a>
-            <a class="btn ghost" href="test/index.html">Бесплатный тест — 7 минут</a>
+            <a class="btn" href="test/index.html">Бесплатный тест — 7 минут</a>
+            <a class="btn ghost" href="#price">Получить программу</a>
           </div>
         </div>
         <div class="stars-col" aria-hidden="true">
@@ -342,37 +382,23 @@
       </div>
       <div class="hero-foot">
         <div class="cap">↓ Листайте</div>
-        <div class="cap">Ресурс возвращается не от силы воли,<br>а от условий</div>
+        <div class="cap">Ресурс восстанавливается благодаря условиям<br>внешней среды, которыми вы можете управлять</div>
       </div>
-    </div>
-  </section>
-
-  <!-- Цикл -->
-  <section style="padding-top:64px">
-    <div class="container">
-      <div class="label reveal"><span class="num">( 01 )</span><span class="cap">Как работает нервная система</span></div>
-      <h2 class="reveal">Три фазы. <em>Одна</em> из них&nbsp;выпадает</h2>
-      <div class="cycle reveal">
-        <div><div class="roman">I</div><div class="window"></div><h3>Возбуждение</h3><p class="muted">Появился стимул — система мобилизовалась.</p></div>
-        <div><div class="roman">II</div><div class="window"></div><h3>Торможение</h3><p class="muted">Стимул прошёл — система затормозилась.</p></div>
-        <div><div class="roman">III</div><div class="window"></div><h3>Восстановление</h3><p class="muted">Тело отдохнуло, ресурсы вернулись.</p></div>
-      </div>
-      <p class="cycle-note lead reveal">В современном ритме между стимулами нет пауз. Цикл не замыкается — и ресурс уходит быстрее, чем возвращается.</p>
     </div>
   </section>
 
   <!-- Узнаёте себя -->
-  <section style="padding-top:40px">
+  <section>
     <div class="container">
-      <div class="label reveal"><span class="num">( 02 )</span><span class="cap">Узнаёте себя?</span></div>
+      <div class="label reveal"><span class="num">( 01 )</span><span class="cap">Узнаёте себя?</span></div>
       <div class="narrow reveal">
-        <h2>Истощение редко выглядит как болезнь. <em>Чаще — как фон</em></h2>
-        <p class="muted">Утро начинается с уведомлений. Дорога — подкаст или лента. День — чаты, звонки, переключения. Вечер — сериал и ещё час телефона в кровати. Возбуждение копится, торможение не включается, тело не восстанавливается. В какой-то момент это становится нормой, и изнутри ощущается так:</p>
+        <h2>Фоновая усталость стала <em>новой нормой</em></h2>
+        <p class="muted">Утро начинается с уведомлений. День — чаты, звонки, переключения. Вечер — сериал и ещё час телефона в кровати. Возбуждение копится, тело не восстанавливается. В какой-то момент это становится нормой, и изнутри ощущается так:</p>
       </div>
       <div class="quotes reveal">
         <span>«нет сил»</span><span>«не справляюсь»</span><span>«ничего не хочу»</span><span>«всё бесит»</span><span>«я какая-то хрупкая»</span>
       </div>
-      <div class="two reveal">
+      <div class="three reveal">
         <div class="col">
           <h3>Почему психолог и коуч не помогли</h3>
           <p>Глубокая психологическая работа сама по себе даёт нагрузку, и для неё нужен ресурс. Когда его нет, после первых сессий наступает провал и мысль «значит, и это не работает». На самом деле работа шла не на том этаже: не хватало базы.</p>
@@ -396,10 +422,10 @@
   <!-- Программа -->
   <section id="program">
     <div class="container">
-      <div class="label reveal"><span class="num">( 03 )</span><span class="cap">Программа</span></div>
+      <div class="label reveal"><span class="num">( 02 )</span><span class="cap">Программа</span></div>
       <div class="narrow reveal">
         <h2>Шесть частей. <em>Порядок не&nbsp;случайный</em></h2>
-        <p class="muted">Сначала — как устроена нервная система, чтобы честно посмотреть на своё состояние. Потом физиологическая база. Потом эмоции. В конце — всё собирается в простой план на каждый день.</p>
+        <p class="muted">Сначала о том, как устроена нервная система, чтобы честно посмотреть на своё состояние. Потом про эмоции и саморегуляцию. В конце всё собирается в простой план на каждый день.</p>
       </div>
       <div class="modules">
         <div class="module reveal"><div class="n">0</div><h3>Введение</h3><p>Для кого это, почему «постоянство ресурса» и как не попасть в маркетинговую ловушку индустрии благополучия.</p></div>
@@ -407,15 +433,16 @@
         <div class="module reveal"><div class="n">2</div><h3>Сон и биоритмы</h3><p>Не «здоровый образ жизни» в скучной упаковке, а конкретные сигналы, которыми вы говорите телу, что можно отдыхать.</p></div>
         <div class="module reveal"><div class="n">3</div><h3>Питание</h3><p>Как еда работает на ровную энергию в течение дня — или против неё.</p></div>
         <div class="module reveal"><div class="n">4</div><h3>Эмоции и состояния</h3><p>Почему «прорабатывать» эмоции обычно не работает и что работает на самом деле.</p></div>
-        <div class="module reveal"><div class="n">5</div><h3>Ежедневный протокол</h3><p>Сборка всего в простой план на каждый день, который реально держать.</p></div>
+        <div class="module reveal"><div class="n">5</div><h3>Ежедневный протокол</h3><p>Сборка всего в простой план на каждый день, который реально выполнить.</p></div>
       </div>
 
       <div style="margin-top:120px" class="narrow reveal">
-        <div class="label"><span class="num">( 04 )</span><span class="cap">Что вы получите</span></div>
+        <div class="label"><span class="num">( 03 )</span><span class="cap">Что вы получите</span></div>
         <h2>Когда база есть, <em>тело работает как положено</em></h2>
         <p class="muted">Не потому, что вы себя замотивировали, а потому, что ему наконец дали нормальные условия.</p>
       </div>
       <div class="gets reveal">
+        <div class="get"><span class="star"><svg><use href="#star"/></svg></span><b>Предсказуемость</b><span>можно планировать неделю, не закладываясь на откат</span></div>
         <div class="get"><span class="star"><svg><use href="#star"/></svg></span><b>Ровная энергия</b><span>без подъёмов на кофе и провалов к вечеру</span></div>
         <div class="get"><span class="star"><svg><use href="#star"/></svg></span><b>Устойчивость к стрессу</b><span>нагрузка не выбивает из колеи на дни</span></div>
         <div class="get"><span class="star"><svg><use href="#star"/></svg></span><b>Ясность в голове</b><span>концентрация и память возвращаются</span></div>
@@ -423,14 +450,14 @@
       </div>
 
       <div style="margin-top:120px" class="narrow reveal">
-        <div class="label"><span class="num">( 05 )</span><span class="cap">Формат</span></div>
+        <div class="label"><span class="num">( 04 )</span><span class="cap">Формат</span></div>
         <h2>Только вы, ваше тело <em>и ваша среда</em></h2>
-        <p class="muted">Нет видеоуроков — есть текст, который вы разбираете сами, чтобы мозг включался в процесс. Нет приложений, которые следят за режимом. Нет сообществ, где нужно отчитываться.</p>
+        <p class="muted">Нет видеоуроков: всё текстом, чтобы можно было вернуться к нужному абзацу, а не отматывать запись. Нет приложений, которые следят за режимом. Нет сообщества, где нужно отчитываться. Ничего не нужно покупать — ни трекеры, ни добавки, ни абонементы.</p>
       </div>
       <div class="format reveal">
-        <div><b>1 вечер</b><p>чтобы прочитать всё подряд</p></div>
+        <div><b>1 неделя</b><p>чтобы понять весь материал</p></div>
         <div><b>3–4 недели</b><p>регулярности до заметных изменений самочувствия</p></div>
-        <div><b>0 ₽</b><p>стоит сама предсказуемость режима — нужна только регулярность</p></div>
+        <div><b>0 ₽</b><p>дополнительных трат: всё, что нужно, уже есть в вашем дне</p></div>
       </div>
     </div>
   </section>
@@ -445,10 +472,11 @@
           <h2>С чего начать <em>именно вам?</em></h2>
           <p>Тест покажет уровень истощения, в каком режиме сейчас работает ваша нервная система и что стоит сделать в первую очередь.</p>
           <div class="btns"><a class="btn dark" href="test/index.html">Пройти тест →</a></div>
+          <p class="under-btn">Без регистрации. Короткий результат — сразу на экране.</p>
         </div>
         <ul class="test-facts">
           <li><b>36</b> вопросов</li>
-          <li><b>6–8</b> минут</li>
+          <li><b>7</b> минут</li>
           <li><b>7</b> профилей состояния</li>
           <li>На основе пунктов шкал KEDS, BPQ, PSQI и MAIA-2</li>
         </ul>
@@ -461,84 +489,120 @@
     <div class="container doctor">
       <div class="photo-wrap reveal">
         <div class="photo" id="photo">
-          <img src="img/doctor.jpg" alt="Фото врача" onload="this.parentNode.classList.add('has-img')" onerror="this.remove(); document.getElementById('photo').insertAdjacentHTML('beforeend','<span>Место для фото врача<br>img/doctor.jpg</span>')">
+          <img src="img/doctor.jpg" alt="Наталья Александровна Маркина" onload="this.parentNode.classList.add('has-img')" onerror="this.remove(); document.getElementById('photo').insertAdjacentHTML('beforeend','<span>Место для портрета<br>img/doctor.jpg</span>')">
         </div>
         <span class="star"><svg><use href="#star"/></svg></span>
       </div>
       <div class="reveal">
-        <div class="label"><span class="num">( 06 )</span><span class="cap">Проект сделан вместе с врачом</span></div>
-        <h2><span class="placeholder">[Имя Фамилия врача]</span></h2>
-        <p class="lead"><span class="placeholder">[Специализация]</span></p>
+        <div class="label"><span class="num">( 05 )</span><span class="cap">Проект сделан вместе с врачом</span></div>
+        <h2>Наталья Александровна <em>Маркина</em></h2>
+        <p class="lead"><span class="placeholder">[специальность по диплому и действующему сертификату]</span>, более 25 лет практики. Работает в интегративном подходе.</p>
         <ul class="creds">
-          <li><span class="placeholder">[Стаж: N лет практики]</span></li>
-          <li><span class="placeholder">[Образование, место работы]</span></li>
-          <li><span class="placeholder">[Профессиональные интересы или достижения]</span></li>
+          <li><span class="placeholder">[Образование — вуз и год выпуска]</span></li>
+          <li>Более 25 лет врачебной практики</li>
+          <li><span class="placeholder">[Один проверяемый факт — где принимает, сколько пациентов в год, основная специализация]</span></li>
         </ul>
-        <p class="muted"><span class="placeholder">[Пара предложений от первого лица: почему врач участвует в проекте и с какими запросами к нему чаще всего приходят.]</span></p>
+        <div class="doc-text">
+          <p>За двадцать пять лет практики я чаще всего слышу одну и ту же фразу: «Я сдала все анализы, мне говорят, что я здорова, но жить так невозможно». Этих людей не обманывали — анализы действительно были в порядке. Просто истощение не всегда видно в показателях.</p>
+          <p>Я собрала эту программу из того, что реально меняло состояние у моих пациентов: не из практик на вдохновение, а из режима, сна, питания и конкретных сигналов, которые возвращают телу способность восстанавливаться.</p>
+          <p>Программа не заменяет врача. Часть людей я, наоборот, отправляю обследоваться дальше — и ниже написано, в каких случаях.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Отзывы о врачебной практике (не о программе) -->
+    <div class="container" id="reviews" style="margin-top:120px">
+      <div class="label reveal"><span class="cap">Отзывы</span></div>
+      <h2 class="reveal">О Наталье <em>Александровне</em></h2>
+      <p class="muted narrow reveal">Это отзывы о врачебной практике Натальи Александровны. Программа «Постоянство ресурса» — не лечение и не медицинская услуга.</p>
+      <div class="reviews">
+        <div class="review reveal">
+          <div class="shot"><img src="img/review-1.jpg" alt="Скриншот отзыва" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><span>Место для скриншота<br>img/review-1.jpg</span></div>
+          <div class="mark">“</div>
+          <p>Благодарю Вас за внимание, старание, за Ваш «космический» подход к проблеме. Этот год изменил очень многое во мне и моей семье.</p>
+          <div class="who"><div class="ava"></div><div><span class="muted">пациентка</span></div></div>
+        </div>
+        <div class="review reveal">
+          <div class="shot"><img src="img/review-2.jpg" alt="Скриншот отзыва" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><span>Место для скриншота<br>img/review-2.jpg</span></div>
+          <div class="mark">“</div>
+          <p>Сейчас много говорят о здоровье, но найти правильный ответ очень трудно. Спасибо за грамотную консультацию, за ответственное отношение к пациентам и за Ваш бесценный опыт, которым Вы искренне и щедро делитесь.</p>
+          <div class="who"><div class="ava"></div><div><span class="muted">пациентка</span></div></div>
+        </div>
+        <div class="review reveal">
+          <div class="mark">“</div>
+          <p>Хочу передать благодарности от пациентов, которые пришли к вам по моей рекомендации. Очень много слышу слов благодарности в ваш адрес.</p>
+          <div class="who"><div class="ava"></div><div><b>врач</b><br><span class="muted">Санкт-Петербург</span></div></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Тарифы -->
-  <section id="tariffs">
+  <!-- Когда не к нам -->
+  <section id="first-doctor">
+    <div class="container">
+      <div class="label reveal"><span class="num">( 06 )</span><span class="cap">Честно</span></div>
+      <div class="narrow reveal">
+        <h2>В каких случаях сначала <em>к врачу, а не к нам</em></h2>
+        <p class="muted">Усталость бывает симптомом состояний, которые лечатся, и тогда режим не поможет. Прежде чем начинать, стоит исключить:</p>
+      </div>
+      <ul class="rule-out reveal">
+        <li>низкий ферритин и анемию — даже при нормальном гемоглобине</li>
+        <li>нарушения щитовидной железы: ТТГ, при отклонении свободный Т4</li>
+        <li>дефицит витамина D и B12</li>
+        <li>нарушения обмена глюкозы</li>
+        <li>апноэ сна — если вам говорили, что вы храпите с остановками дыхания</li>
+        <li>депрессию</li>
+      </ul>
+      <div class="red-flags reveal">
+        <div class="cap">Не откладывайте визит к врачу, если есть хотя бы одно</div>
+        <p>усталость дольше шести недель без понятной причины · необъяснимое снижение веса · температура выше 37,2 °C дольше двух недель · ночная потливость · увеличенные лимфоузлы · одышка или боль в груди при обычной нагрузке · резкое ухудшение</p>
+        <p class="psy">Если вместе с отсутствием сил пропал интерес вообще ко всему, включая то, что раньше радовало, — это повод обратиться к психотерапевту. Это не слабость.</p>
+      </div>
+      <p class="closing reveal">Мы работаем с теми, у кого обследование уже пройдено и ничего не нашли. Если вы ещё не обследовались — начните с этого. <em>Мы никуда не денемся.</em></p>
+    </div>
+  </section>
+
+  <!-- Стоимость -->
+  <section id="price">
     <div class="glows"><div class="glow a"></div></div>
     <div class="container">
-      <div class="label reveal"><span class="num">( 07 )</span><span class="cap">Тарифы</span></div>
-      <h2 class="reveal">Выберите <em>формат</em></h2>
-      <div class="tariffs">
-        <div class="tariff reveal">
-          <div class="top"><span class="pill">Тариф I</span><span class="cap">в своём темпе</span></div>
-          <h3>Самостоятельное изучение</h3>
-          <p class="muted">Для тех, кто готов разбираться в своём темпе</p>
-          <div class="price">2 999 <span>₽</span></div>
-          <ul>
-            <li>Все 6 частей программы</li>
-            <li>Ежедневный протокол восстановления</li>
-            <li>Изучение в своём темпе</li>
-          </ul>
-          <a class="btn ghost" id="paySelf" href="#">Купить за 2 999 ₽</a>
+      <div class="label reveal"><span class="num">( 07 )</span><span class="cap">Стоимость</span></div>
+      <div class="price-grid">
+        <div class="reveal">
+          <h2>Доступ <em>к программе</em></h2>
+          <p class="lead">Один раз — и навсегда. Шесть частей, ежедневный протокол, обновления программы.</p>
+          <p class="muted">Если пока не уверены, начните с <a href="test/index.html">бесплатного теста</a> — он покажет, в каком вы сейчас состоянии и с какой части программы вам начинать.</p>
         </div>
         <div class="tariff featured reveal">
-          <div class="top"><span class="pill lime">Тариф II</span><span class="cap" style="color:var(--lime)">✦ С поддержкой</span></div>
-          <h3>С консультацией врача</h3>
-          <p class="muted">Для тех, кому важно разобрать своё состояние со специалистом</p>
-          <div class="price">6 999 <span>₽</span></div>
+          <div class="top"><span class="pill lime">Программа</span><span class="cap" style="color:var(--lime)">✦ Доступ навсегда</span></div>
+          <h3>Постоянство ресурса</h3>
+          <div class="price">2 999 <span>₽</span></div>
           <ul>
-            <li>Всё из тарифа «Самостоятельное изучение»</li>
-            <li class="plus">Личная консультация врача <span class="placeholder">[формат и длительность]</span></li>
-            <li>Разбор вашего состояния и плана восстановления</li>
+            <li>Все шесть частей программы</li>
+            <li>Ежедневный протокол восстановления</li>
+            <li>Первая часть занимает один вечер — дальше по силам</li>
+            <li>Доступ без ограничения по времени</li>
+            <li>Обновления программы — без доплаты</li>
           </ul>
-          <a class="btn" id="payDoctor" href="#">Купить за 6 999 ₽</a>
+          <a class="btn" id="paySelf" href="#">Получить программу</a>
+          <p class="pay-note">Откроется чат в Telegram с готовым сообщением</p>
         </div>
       </div>
       <p class="tariff-note reveal">Программа не заменяет консультацию врача и не ставит диагнозов. Если у вас есть установленные заболевания, вы принимаете препараты или состояние ухудшается — обсудите изменения режима со своим врачом.</p>
     </div>
   </section>
 
-  <!-- Отзывы -->
-  <section id="reviews">
-    <div class="container">
-      <div class="label reveal"><span class="num">( 08 )</span><span class="cap">Отзывы</span></div>
-      <h2 class="reveal">Что говорят <em>участники</em></h2>
-      <div class="reviews">
-        <div class="review reveal"><div class="mark">“</div><p><span class="placeholder">[Текст отзыва. Лучше всего работают конкретные изменения: «стала засыпать за 15 минут», «перестала проваливаться к четырём часам дня».]</span></p><div class="who"><div class="ava"></div><div><b>[Имя]</b><br><span class="muted">[возраст или род занятий]</span></div></div></div>
-        <div class="review reveal"><div class="mark">“</div><p><span class="placeholder">[Текст отзыва]</span></p><div class="who"><div class="ava"></div><div><b>[Имя]</b><br><span class="muted">[возраст или род занятий]</span></div></div></div>
-        <div class="review reveal"><div class="mark">“</div><p><span class="placeholder">[Текст отзыва]</span></p><div class="who"><div class="ava"></div><div><b>[Имя]</b><br><span class="muted">[возраст или род занятий]</span></div></div></div>
-      </div>
-    </div>
-  </section>
-
   <!-- Вопросы -->
   <section id="faq">
     <div class="container narrow">
-      <div class="label reveal"><span class="num">( 09 )</span><span class="cap">Вопросы</span></div>
+      <div class="label reveal"><span class="num">( 08 )</span><span class="cap">Вопросы</span></div>
       <h2 class="reveal">Частые <em>вопросы</em></h2>
       <div class="faq reveal">
-        <details><summary>Чем это отличается от курса или марафона?</summary><p>Здесь нет видеоуроков, домашних заданий и чатов, где нужно отчитываться. Это текст, который вы читаете и разбираете сами, и простой ежедневный протокол. Задача — не держать вас в программе, а дать понимание и режим, который работает без внешнего контроля.</p></details>
+        <details><summary>Чем это отличается от курса или марафона?</summary><p>Здесь нет видеоуроков, домашних заданий и чатов, где нужно отчитываться. Это текст, к которому можно вернуться в любой момент, и простой ежедневный протокол. Задача — не держать вас в программе, а дать понимание и режим, который работает без внешнего контроля.</p></details>
         <details><summary>Сколько времени это займёт?</summary><p>Прочитать всё можно за вечер. Внедрять — постепенно: заметные изменения самочувствия обычно появляются через три-четыре недели регулярности.</p></details>
-        <details><summary>Мне подойдёт, если у меня есть диагноз или я принимаю препараты?</summary><p>Программа не заменяет лечение. Если у вас есть установленные заболевания, вы принимаете препараты или состояние ухудшается, обсудите изменения режима со своим врачом. Если сомневаетесь, выбирайте тариф с консультацией.</p></details>
+        <details><summary>Мне подойдёт, если у меня есть диагноз или я принимаю препараты?</summary><p>Программа не заменяет лечение. Если у вас есть установленные заболевания, вы принимаете препараты или состояние ухудшается, обсудите изменения режима со своим врачом. Если вы ещё не обследовались, начните с этого — <a href="#first-doctor">что стоит исключить</a>.</p></details>
         <details><summary>С чего начать, если не понимаю, насколько всё серьёзно?</summary><p>С бесплатного теста. Он покажет уровень истощения и профиль вашего состояния, а если показатели высокие — прямо скажет, что стоит дойти до специалиста. <a href="test/index.html">Пройти тест</a></p></details>
-        <details><summary>Как я получу доступ после оплаты?</summary><p><span class="placeholder">[Опишите: письмо со ссылкой на материалы, Telegram-бот или личный кабинет; через сколько приходит доступ.]</span></p></details>
+        <details><summary>Как получить доступ?</summary><p>Нажмите «Получить программу» — откроется чат в Telegram с уже готовым сообщением, его останется только отправить. В ответ придёт ссылка на оплату, а после оплаты вас добавят в закрытую группу с программой.</p></details>
         <details><summary>Можно ли вернуть деньги?</summary><p><span class="placeholder">[Условия возврата.]</span></p></details>
       </div>
     </div>
@@ -551,7 +615,7 @@
       <h2>Ресурс возвращается не от силы воли, <em>а от условий</em></h2>
       <p class="muted">Создайте их для себя.</p>
       <div class="btns">
-        <a class="btn" href="#tariffs">Выбрать тариф</a>
+        <a class="btn" href="#price">Получить программу</a>
         <a class="btn ghost" href="test/index.html">Сначала пройти тест</a>
       </div>
     </div>
@@ -574,18 +638,19 @@
 </footer>
 
 <script>
-  // ==== ССЫЛКИ НА ОПЛАТУ (Т-Банк) ====
-  const PAY_SELF = "https://paylink.tbank-online.com/f585ec88-ffd5-467f-8070-0ab23c4eb131";   // «Самостоятельное изучение», 2 999 ₽
-  const PAY_DOCTOR = "https://paylink.tbank-online.com/b8de60d5-f6c9-4e40-a4a5-1014cd26e1a1"; // «С консультацией врача», 6 999 ₽
+  // ==== ПОКУПКА: переход в личные сообщения Telegram с готовым текстом ====
+  const TG_USERNAME = "kseniadrozdova";   // ваш ник в Telegram без @
+  const TG_TEXT = "Здравствуйте! Хочу получить доступ к программе «Постоянство ресурса» за 2 999 ₽.";
 
-  [["paySelf", PAY_SELF, "self"], ["payDoctor", PAY_DOCTOR, "doctor"]].forEach(([id, url, plan]) => {
-    const a = document.getElementById(id);
-    if (url) a.href = url;
-    a.addEventListener("click", e => {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: "tariff_click", plan });
-      if (!url) { e.preventDefault(); a.textContent = "Оплата скоро будет подключена"; }
-    });
+  const pay = document.getElementById("paySelf");
+  if (TG_USERNAME) {
+    pay.href = "https://t.me/" + TG_USERNAME + "?text=" + encodeURIComponent(TG_TEXT);
+    pay.target = "_blank"; pay.rel = "noopener";
+  }
+  pay.addEventListener("click", e => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "tariff_click", plan: "program", step: "telegram" });
+    if (!TG_USERNAME) { e.preventDefault(); pay.textContent = "Ссылка скоро появится"; }
   });
 
   const nav = document.getElementById("nav");

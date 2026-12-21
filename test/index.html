@@ -230,8 +230,8 @@ const CONFIG = {
   telegramBot: "",
   privacyUrl: "../privacy.html",
   // Ссылка на страницу продукта для кнопки в конце полного разбора (пусто — кнопки нет)
-  productUrl: "../index.html#tariffs",
-  doctor: "[имя врача, специализация, стаж]",
+  productUrl: "../index.html#price",
+  doctor: "врачом Натальей Александровной Маркиной",
   // Контакты кризисной помощи — показываются в подвале результата всегда. ПРОВЕРЬТЕ номера перед запуском.
   crisis: [
     ["Единый номер экстренных служб", "112"],
@@ -584,7 +584,7 @@ function renderStart() {
     <a class="home-link" href="../index.html">← Постоянство ресурса</a>
     <div class="card">
       <h1>Тест: в каком состоянии ваша нервная система</h1>
-      <p>36 вопросов, 6–8 минут. В конце вы получите разбор вашего состояния: насколько истощена нервная система, в каком режиме она сейчас работает и с чего имеет смысл начинать восстановление.</p>
+      <p>36 вопросов, 7 минут. В конце вы получите разбор вашего состояния: насколько истощена нервная система, в каком режиме она сейчас работает и с чего имеет смысл начинать восстановление.</p>
       <h3>Как отвечать</h3>
       <p>Отвечайте первым, что приходит в голову, и не старайтесь выглядеть лучше или хуже, чем есть. Тест видите только вы, и его смысл ровно в том, чтобы честно посмотреть на свою стартовую точку.</p>
       <div class="note">
@@ -716,51 +716,22 @@ function renderResult() {
   const typeId = getType(sc);
   const m = getModifiers(sc);
   const t = TYPES[typeId];
-  const open = unlocked();
 
   const scores = { E: sc.E, S: sc.S, D: sc.D, V: sc.V, B: sc.B, R: sc.R, env: sc.env };
   trackOnce("completed", "test_completed", { ...scores, type: typeId, biorhythm: m.biorhythm, support: m.support,
     environment: m.environment, lowContact: m.lowContact, disclaimer: m.disclaimer, low_quality: lowQuality(), block_seconds: state.t.blockSec });
   trackOnce("viewed", "result_viewed", { type: typeId });
-  if (open) trackOnce("full", "full_result_viewed", { type: typeId });
 
-  const tgLink = CONFIG.telegramBot
-    ? `<p class="tg">или <a href="https://t.me/${encodeURIComponent(CONFIG.telegramBot)}?start=type${typeId}" target="_blank" rel="noopener">получить в Telegram</a></p>` : "";
-
-  const full = `
+  const steps = `
     <div class="full">
-      <h3>Что происходит</h3>
-      <p>${esc(t.what)}</p>
-      <h3>${esc(t.causesTitle)}</h3>
-      <ul class="clean">${t.causes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       <h3>${esc(t.stepsTitle)}</h3>
       <ol class="clean">${t.steps.map(([b, r]) => `<li><b>${esc(b)}</b> ${esc(r)}</li>`).join("")}</ol>
-      ${t.outro ? `<p>${esc(t.outro)}</p>` : ""}
-      ${t.extra ? `<h3>${esc(t.extraTitle)}</h3><p>${esc(t.extra)}</p>` : ""}
-      ${block(MOD.biorhythm[m.biorhythm][0], MOD.biorhythm[m.biorhythm].slice(1))}
-      ${block(MOD.support[m.support][0], MOD.support[m.support].slice(1), m.support === "normal" || m.support === "strong" ? "good" : "")}
-      ${m.environment ? block(MOD.environment[0], MOD.environment.slice(1)) : ""}
-      ${m.lowContact ? block(MOD.lowContact[0], MOD.lowContact.slice(1)) : ""}
       <div class="product">
         <h3>Постоянство ресурса</h3>
         <p>Три шага выше — это вершина. Под ними есть устройство: как работает цикл возбуждения и торможения, почему сон оказывается корнем всего остального, какими сигналами вы говорите телу, что можно восстанавливаться, и в каком порядке это выстраивается, чтобы держалось.</p>
-        <p>«Постоянство ресурса» — проект, который мы делаем вместе с ${esc(CONFIG.doctor)}: как устроена нервная система, сон и биоритмы, питание, эмоции и состояния, а в конце — сборка всего в простой ежедневный протокол. Самостоятельное изучение — 2 999 ₽, с консультацией врача — 6 999 ₽.</p>
-        ${CONFIG.productUrl ? `<a class="btn" href="${esc(CONFIG.productUrl)}">Посмотреть программу и тарифы</a>` : ""}
+        <p>«Постоянство ресурса» — это проект, созданный совместно с врачом интегративной медицины: как устроена нервная система, сон и биоритмы, питание, эмоции и состояния, а в конце — сборка всего в простой ежедневный протокол. Доступ навсегда — 2 999 ₽.</p>
+        ${CONFIG.productUrl ? `<a class="btn" href="${esc(CONFIG.productUrl)}" id="toProduct">Посмотреть программу</a>` : ""}
       </div>
-    </div>`;
-
-  const gate = `
-    <p class="hook">${esc(t.hook)}</p>
-    <div class="gate">
-      <h3>Получить полный разбор</h3>
-      <p class="small muted">Оставьте email — разбор откроется на этой странице, и мы пришлём письмо.</p>
-      <form id="sub" novalidate>
-        <div class="field"><input type="email" id="email" placeholder="Ваш email" autocomplete="email" required></div>
-        <label class="check"><input type="checkbox" id="agree"> <span>Согласен на обработку персональных данных и получение рассылки. <a href="${esc(CONFIG.privacyUrl)}" target="_blank" rel="noopener">Политика конфиденциальности</a></span></label>
-        <div class="err" id="err"></div>
-        <button class="btn" type="submit" id="subBtn">Открыть полный разбор</button>
-      </form>
-      ${tgLink}
     </div>`;
 
   app.innerHTML = `
@@ -780,10 +751,10 @@ function renderResult() {
 
       ${m.disclaimer === "enhanced" ? `<div class="flag" id="enhanced"><h4>${esc(DISCLAIMER.enhancedTitle)}</h4><p>${esc(DISCLAIMER.enhanced)}</p></div>` : ""}
 
-      ${open ? full : gate}
+      ${steps}
 
       <div class="actions">
-        ${open ? `<button class="btn secondary" id="print">Сохранить результат</button>` : ""}
+        <button class="btn secondary" id="print">Сохранить результат</button>
         <button class="btn secondary" id="restart">Пройти тест заново</button>
       </div>
     </div>
@@ -809,32 +780,8 @@ function renderResult() {
     setTimeout(() => { if (rb.isConnected) { delete rb.dataset.armed; rb.textContent = "Пройти тест заново"; } }, 4000);
   });
 
-  document.getElementById("sub")?.addEventListener("submit", async e => {
-    e.preventDefault();
-    const email = document.getElementById("email").value.trim();
-    const err = document.getElementById("err");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Проверьте адрес email"; return; }
-    if (!document.getElementById("agree").checked) { err.textContent = "Нужно согласие на обработку данных"; return; }
-    const btn = document.getElementById("subBtn");
-    btn.disabled = true; btn.textContent = "Отправляем…";
-    if (CONFIG.subscribeEndpoint) {
-      try {
-        // Уходит только email и номер типа — без ответов и баллов (каркас v2, раздел 10, вариант 1)
-        const r = await fetch(CONFIG.subscribeEndpoint, {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, type: typeId }),
-        });
-        if (!r.ok) throw new Error(r.status);
-      } catch {
-        err.textContent = "Не удалось отправить. Попробуйте ещё раз.";
-        btn.disabled = false; btn.textContent = "Открыть полный разбор";
-        return;
-      }
-    }
-    state.subscribed = true; save();
-    try { localStorage.setItem(CONFIG.unlockKey, "1"); } catch {}
-    try { CONFIG.track("email_submitted", { type: typeId }); } catch {}
-    renderResult();
+  document.getElementById("toProduct")?.addEventListener("click", () => {
+    try { CONFIG.track("product_click", { type: typeId }); } catch {}
   });
 }
 
