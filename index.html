@@ -359,19 +359,25 @@
 
   /* первый экран — постер: слово с лесом внутри букв */
   .hero-poster { --edge: 42%; --wfs: clamp(100px, 20vw, 380px); --paper: #f3f1e6; position: relative; min-height: 100vh; min-height: 100svh; height: max(100svh, 760px); padding: 0; background: var(--paper); color: var(--ink); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; }
-  .hp-photo, .hp-word { position: absolute; inset: 0; background: url("img/hero-forest.jpg") center 62% / cover no-repeat; filter: saturate(1.12) contrast(1.04); }
+  .hp-photo, .hp-word span { background: url("img/hero-forest.jpg") center 62% / cover no-repeat; }
+  .hp-photo { position: absolute; inset: 0; filter: saturate(1.12) contrast(1.04); }
+  .hp-word { position: absolute; inset: 0; }
   .hp-photo { clip-path: inset(var(--edge) 0 0 0); z-index: 0; }
   .hp-photo::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 55% at 18% 84%, rgba(10,15,9,.82), rgba(10,15,9,.55) 45%, transparent 78%), radial-gradient(ellipse 30% 28% at 66% 70%, rgba(240,250,190,.55), transparent 70%), linear-gradient(180deg, rgba(219,233,138,.14) 0%, transparent 40%, rgba(16,21,15,.35) 68%, rgba(16,21,15,.92) 94%, #10150f 100%); }
   .hp-photo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(8,16,6,.5) .8px, transparent 1.25px) 0 0 / 4px 4px; mix-blend-mode: multiply; opacity: .55; }
-  .hp-word { z-index: 1; pointer-events: none; color: transparent; -webkit-background-clip: text; background-clip: text; }
-  .hp-word--white { background: none; color: var(--paper); clip-path: inset(var(--edge) 0 0 0); z-index: 2; filter: none; }
-  .hp-word span { position: absolute; left: 0; right: 0; top: var(--edge); margin-top: -.74em; text-align: center; font-family: "Playfair Display", var(--serif); font-weight: 900; font-size: var(--wfs); line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
+  .hp-word { z-index: 1; pointer-events: none; }
+  /* буквы с лесом: фон лежит на самом тексте и совпадает с фото (Safari-совместимо) */
+  .hp-word span { position: absolute; inset: 0; display: block; color: transparent; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-align: center; font-family: "Playfair Display", var(--serif); font-weight: 900; font-size: var(--wfs); line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
+  .hp-word span::before { content: ""; display: block; height: var(--edge); margin-bottom: -.74em; }
+  .hp-word--white { clip-path: inset(var(--edge) 0 0 0); z-index: 2; }
+  .hp-word--white span { background: none; color: var(--paper); -webkit-text-fill-color: var(--paper); }
   .hp-sub { position: absolute; z-index: 3; left: 0; right: 0; top: calc(var(--edge) - var(--wfs) * .62 - 64px); }
   .hp-sub .container { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
   .hp-pre { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(30px, 3.6vw, 56px); line-height: 1; color: var(--ink); }
   .hp-tag { margin: 0; font-family: var(--mono); font-size: 14px; line-height: 1.45; color: var(--ink); max-width: 230px; }
   .hp-star { position: absolute; z-index: 3; color: var(--moss); }
-  .hp-star--top { right: 5%; top: 92px; width: 44px; height: 44px; }
+  .hp-tagwrap { display: flex; align-items: center; gap: 14px; }
+  .hp-star-inl { flex: 0 0 auto; width: 38px; height: 38px; color: var(--moss); }
   .hp-star--path { left: calc(66% - 22px); top: 64%; width: 44px; height: 44px; color: #f6ffd6; z-index: 1; filter: drop-shadow(0 0 10px rgba(246,255,214,.95)) drop-shadow(0 0 34px rgba(219,233,138,.8)); animation: hp-breathe 5s ease-in-out infinite; }
   @keyframes hp-breathe { 0%,100% { transform: scale(1); opacity: .95; } 50% { transform: scale(1.12); opacity: 1; } }
   .hp-bottom { position: relative; z-index: 3; padding-bottom: 40px; color: var(--cream); display: grid; grid-template-columns: minmax(0, 600px) 1fr; gap: 32px; align-items: end; }
@@ -388,9 +394,10 @@
   }
   @media (max-width: 640px) {
     .hero-poster { --edge: 40%; --wfs: 25vw; height: max(100svh, 720px); padding: 0; }
-    .hero-poster .hp-photo, .hero-poster .hp-word:not(.hp-word--white) { background-image: url("img/hero-forest-m.jpg"); }
+    .hero-poster .hp-photo, .hero-poster .hp-word:not(.hp-word--white) span { background-image: url("img/hero-forest-m.jpg"); }
     .hp-tag { font-size: 12px; max-width: 150px; }
-    .hp-star--top { width: 34px; height: 34px; right: 20px; top: 132px; }
+    .hp-star-inl { width: 26px; height: 26px; }
+    .hp-tagwrap { gap: 10px; }
     .hp-star--path { width: 30px; height: 30px; left: calc(72% - 15px); top: 52%; }
     .hp-bottom { padding-bottom: 28px; }
     .hp-bottom .lead { font-size: 16px; margin-bottom: 20px; }
@@ -556,11 +563,10 @@
     <div class="hp-word" aria-hidden="true"><span>ресурса</span></div>
     <div class="hp-word hp-word--white" aria-hidden="true"><span>ресурса</span></div>
     <span class="star hp-star hp-star--path" aria-hidden="true"><svg><use href="#star"/></svg></span>
-    <span class="star hp-star hp-star--top" aria-hidden="true"><svg><use href="#star"/></svg></span>
     <div class="hp-sub" aria-hidden="true">
       <div class="container">
         <div class="hp-pre">Постоянство</div>
-        <p class="hp-tag">Как проснуться не&nbsp;уставшей</p>
+        <div class="hp-tagwrap"><span class="star hp-star-inl"><svg><use href="#star"/></svg></span><p class="hp-tag">Как проснуться не&nbsp;уставшей</p></div>
       </div>
     </div>
     <div class="container hp-bottom dark">
