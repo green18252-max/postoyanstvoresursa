@@ -320,6 +320,42 @@
     .quote-big, .final { padding: 104px 0; }
     footer .container { grid-template-columns: 1fr; }
   }
+
+  /* врач + карусель отзывов */
+  .doc-title { max-width: 1000px; margin-bottom: 56px; font-size: clamp(34px, 4.6vw, 62px); }
+  .doctor { grid-template-columns: 280px 1fr; align-items: start; }
+  .doctor .photo img { transform: scale(2); transform-origin: 70% 20%; }
+  .doc-cap { margin-top: 22px; display: flex; flex-direction: column; gap: 6px; }
+  .doc-cap b { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.2; }
+  .doc-cap span { font-size: 15px; color: var(--muted); }
+  .car-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .car-head .cap { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .car-nav { display: flex; align-items: center; gap: 14px; }
+  .car-count { font-family: var(--mono); font-size: 13px; color: var(--muted); min-width: 44px; text-align: center; }
+  .car-count b { color: var(--cream); font-weight: 400; }
+  .car-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(236,231,205,.35); background: transparent; color: var(--cream); font-size: 18px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .car-btn:hover:not(:disabled) { background: var(--lime); color: #121a12; border-color: var(--lime); }
+  .car-btn:disabled { opacity: .3; cursor: default; }
+  .car-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; border-radius: 28px; outline: none; }
+  .car-track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; aspect-ratio: 16 / 11; display: flex; align-items: center; justify-content: center; padding: 28px; border-radius: 28px; background: rgba(236,231,205,.05); border: 1px solid var(--line); }
+  .slide a { display: contents; }
+  .slide img { display: block; cursor: zoom-in; max-width: 100%; max-height: 100%; border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .car-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+  .car-dots button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: rgba(236,231,205,.25); cursor: pointer; transition: background .2s, width .2s; }
+  .car-dots button.on { width: 24px; border-radius: 4px; background: var(--lime); }
+  .car-note { margin: 22px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+  @media (max-width: 960px) {
+    .doctor { grid-template-columns: 1fr; }
+    .doctor .photo-wrap { max-width: 260px; }
+    .doc-title { margin-bottom: 40px; }
+  }
+  @media (max-width: 640px) {
+    .slide { aspect-ratio: 4 / 3; padding: 8px; border-radius: 22px; }
+    .slide img { border-radius: 10px; }
+    .car-track { border-radius: 22px; }
+    .car-btn { width: 42px; height: 42px; }
+  }
 </style>
 <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
@@ -328,7 +364,7 @@
 <!-- =====================================================================
      ЧТО ЗАМЕНИТЬ ПЕРЕД ЗАПУСКОМ (всё, что выделено салатовым пунктиром):
      1. Фото врача: положите файл в папку img под именем doctor.jpg
-     2. Специальность, образование врача — блок id="doctor"; скриншоты отзывов — img/review-1.jpg и img/review-2.jpg
+     2. Специальность, образование врача — блок id="doctor"; скриншоты отзывов — img/review-1.jpg … img/review-6.jpg (карусель)
      3. Ссылка на оплату — PAY_URL в самом конце файла
      4. Перед публикацией отзывов нужно письменное согласие авторов
      5. Контакты и реквизиты — подвал (footer)
@@ -431,18 +467,18 @@
         <div class="module reveal"><div class="n">0</div><h3>Введение</h3><p>Для кого это, почему «постоянство ресурса» и как не попасть в маркетинговую ловушку индустрии благополучия.</p></div>
         <div class="module reveal"><div class="n">1</div><h3>Как это устроено</h3><p>Цикл «возбуждение — торможение — восстановление», что такое истощение и как увидеть своё состояние без самообмана.</p></div>
         <div class="module reveal"><div class="n">2</div><h3>Сон и биоритмы</h3><p>Не «здоровый образ жизни» в скучной упаковке, а конкретные сигналы, которыми вы говорите телу, что можно отдыхать.</p></div>
-        <div class="module reveal"><div class="n">3</div><h3>Питание</h3><p>Как еда работает на ровную энергию в течение дня — или против неё.</p></div>
+        <div class="module reveal"><div class="n">3</div><h3>Питание</h3><p>Как питание помогает или наоборот гасит энергию в течение дня.</p></div>
         <div class="module reveal"><div class="n">4</div><h3>Эмоции и состояния</h3><p>Почему «прорабатывать» эмоции обычно не работает и что работает на самом деле.</p></div>
         <div class="module reveal"><div class="n">5</div><h3>Ежедневный протокол</h3><p>Сборка всего в простой план на каждый день, который реально выполнить.</p></div>
       </div>
 
       <div style="margin-top:120px" class="narrow reveal">
         <div class="label"><span class="num">( 03 )</span><span class="cap">Что вы получите</span></div>
-        <h2>Когда база есть, <em>тело работает как положено</em></h2>
-        <p class="muted">Не потому, что вы себя замотивировали, а потому, что ему наконец дали нормальные условия.</p>
+        <h2>Когда выстроена база, <em>тело работает как положено</em></h2>
+        <p class="muted">Потому что вы дали нужные сигналы своему телу.</p>
       </div>
       <div class="gets reveal">
-        <div class="get"><span class="star"><svg><use href="#star"/></svg></span><b>Предсказуемость</b><span>можно планировать неделю, не закладываясь на откат</span></div>
+        <div class="get"><span class="star"><svg><use href="#star"/></svg></span><b>Состояние безопасности в теле</b><span>даёт опору в освоении нового и раскрытии своего потенциала</span></div>
         <div class="get"><span class="star"><svg><use href="#star"/></svg></span><b>Ровная энергия</b><span>без подъёмов на кофе и провалов к вечеру</span></div>
         <div class="get"><span class="star"><svg><use href="#star"/></svg></span><b>Устойчивость к стрессу</b><span>нагрузка не выбивает из колеи на дни</span></div>
         <div class="get"><span class="star"><svg><use href="#star"/></svg></span><b>Ясность в голове</b><span>концентрация и память возвращаются</span></div>
@@ -452,7 +488,7 @@
       <div style="margin-top:120px" class="narrow reveal">
         <div class="label"><span class="num">( 04 )</span><span class="cap">Формат</span></div>
         <h2>Только вы, ваше тело <em>и ваша среда</em></h2>
-        <p class="muted">Нет видеоуроков: всё текстом, чтобы можно было вернуться к нужному абзацу, а не отматывать запись. Нет приложений, которые следят за режимом. Нет сообщества, где нужно отчитываться. Ничего не нужно покупать — ни трекеры, ни добавки, ни абонементы.</p>
+        <p class="muted">Нет видеоуроков: всё текстом, чтобы можно было вернуться к нужному абзацу, а не отматывать запись. Нет приложений, которые следят за режимом. Нет сообщества, где нужно отчитываться. Ничего не нужно покупать — ни трекеры, ни абонементы.</p>
       </div>
       <div class="format reveal">
         <div><b>1 неделя</b><p>чтобы понять весь материал</p></div>
@@ -484,81 +520,45 @@
     </div>
   </section>
 
-  <!-- Врач -->
+  <!-- Врач + отзывы -->
   <section id="doctor">
-    <div class="container doctor">
-      <div class="photo-wrap reveal">
-        <div class="photo" id="photo">
-          <img src="img/doctor.jpg" alt="Наталья Александровна Маркина" onload="this.parentNode.classList.add('has-img')" onerror="this.remove(); document.getElementById('photo').insertAdjacentHTML('beforeend','<span>Место для портрета<br>img/doctor.jpg</span>')">
-        </div>
-        <span class="star"><svg><use href="#star"/></svg></span>
-      </div>
-      <div class="reveal">
-        <div class="label"><span class="num">( 05 )</span><span class="cap">Проект сделан вместе с врачом</span></div>
-        <h2>Наталья Александровна <em>Маркина</em></h2>
-        <p class="lead"><span class="placeholder">[специальность по диплому и действующему сертификату]</span>, более 25 лет практики. Работает в интегративном подходе.</p>
-        <ul class="creds">
-          <li><span class="placeholder">[Образование — вуз и год выпуска]</span></li>
-          <li>Более 25 лет врачебной практики</li>
-          <li><span class="placeholder">[Один проверяемый факт — где принимает, сколько пациентов в год, основная специализация]</span></li>
-        </ul>
-        <div class="doc-text">
-          <p>За двадцать пять лет практики я чаще всего слышу одну и ту же фразу: «Я сдала все анализы, мне говорят, что я здорова, но жить так невозможно». Этих людей не обманывали — анализы действительно были в порядке. Просто истощение не всегда видно в показателях.</p>
-          <p>Я собрала эту программу из того, что реально меняло состояние у моих пациентов: не из практик на вдохновение, а из режима, сна, питания и конкретных сигналов, которые возвращают телу способность восстанавливаться.</p>
-          <p>Программа не заменяет врача. Часть людей я, наоборот, отправляю обследоваться дальше — и ниже написано, в каких случаях.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Отзывы о врачебной практике (не о программе) -->
-    <div class="container" id="reviews" style="margin-top:120px">
-      <div class="label reveal"><span class="cap">Отзывы</span></div>
-      <h2 class="reveal">О Наталье <em>Александровне</em></h2>
-      <p class="muted narrow reveal">Это отзывы о врачебной практике Натальи Александровны. Программа «Постоянство ресурса» — не лечение и не медицинская услуга.</p>
-      <div class="reviews">
-        <div class="review reveal">
-          <div class="shot"><img src="img/review-1.jpg" alt="Скриншот отзыва" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><span>Место для скриншота<br>img/review-1.jpg</span></div>
-          <div class="mark">“</div>
-          <p>Благодарю Вас за внимание, старание, за Ваш «космический» подход к проблеме. Этот год изменил очень многое во мне и моей семье.</p>
-          <div class="who"><div class="ava"></div><div><span class="muted">пациентка</span></div></div>
-        </div>
-        <div class="review reveal">
-          <div class="shot"><img src="img/review-2.jpg" alt="Скриншот отзыва" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><span>Место для скриншота<br>img/review-2.jpg</span></div>
-          <div class="mark">“</div>
-          <p>Сейчас много говорят о здоровье, но найти правильный ответ очень трудно. Спасибо за грамотную консультацию, за ответственное отношение к пациентам и за Ваш бесценный опыт, которым Вы искренне и щедро делитесь.</p>
-          <div class="who"><div class="ava"></div><div><span class="muted">пациентка</span></div></div>
-        </div>
-        <div class="review reveal">
-          <div class="mark">“</div>
-          <p>Хочу передать благодарности от пациентов, которые пришли к вам по моей рекомендации. Очень много слышу слов благодарности в ваш адрес.</p>
-          <div class="who"><div class="ava"></div><div><b>врач</b><br><span class="muted">Санкт-Петербург</span></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Когда не к нам -->
-  <section id="first-doctor">
     <div class="container">
-      <div class="label reveal"><span class="num">( 06 )</span><span class="cap">Честно</span></div>
-      <div class="narrow reveal">
-        <h2>В каких случаях сначала <em>к врачу, а не к нам</em></h2>
-        <p class="muted">Усталость бывает симптомом состояний, которые лечатся, и тогда режим не поможет. Прежде чем начинать, стоит исключить:</p>
+      <div class="label reveal"><span class="num">( 05 )</span><span class="cap">Кто стоит за программой</span></div>
+      <h2 class="reveal doc-title">Проект создан совместно с врачом <em>Натальей Александровной Маркиной</em></h2>
+
+      <div class="doctor">
+        <div class="photo-wrap reveal">
+          <div class="photo" id="photo">
+            <img src="img/doctor.jpg" alt="Наталья Александровна Маркина" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+          </div>
+          <span class="star"><svg><use href="#star"/></svg></span>
+          <div class="doc-cap">
+            <b>Наталья Александровна Маркина</b>
+            <span>Врач интегративной медицины, более 25 лет практики</span>
+          </div>
+        </div>
+
+        <div class="carousel reveal" id="reviews">
+          <div class="car-head">
+            <span class="cap">Отзывы пациентов</span>
+            <div class="car-nav">
+              <button class="car-btn" type="button" data-dir="-1" aria-label="Предыдущий отзыв">←</button>
+              <span class="car-count"><b>1</b> / 6</span>
+              <button class="car-btn" type="button" data-dir="1" aria-label="Следующий отзыв">→</button>
+            </div>
+          </div>
+          <div class="car-track" tabindex="0" aria-label="Отзывы пациентов, листайте">
+          <figure class="slide"><a href="img/review-1.jpg" target="_blank" rel="noopener" title="Открыть крупнее"><img src="img/review-1.jpg" alt="Отзыв: Пациентка благодарит за лечение всей семьи" loading="lazy"></a></figure>
+          <figure class="slide"><a href="img/review-2.jpg" target="_blank" rel="noopener" title="Открыть крупнее"><img src="img/review-2.jpg" alt="Отзыв: Новогодняя благодарность пациентки" loading="lazy"></a></figure>
+          <figure class="slide"><a href="img/review-3.jpg" target="_blank" rel="noopener" title="Открыть крупнее"><img src="img/review-3.jpg" alt="Отзыв: Пациентка о результатах протокола за три месяца" loading="lazy"></a></figure>
+          <figure class="slide"><a href="img/review-4.jpg" target="_blank" rel="noopener" title="Открыть крупнее"><img src="img/review-4.jpg" alt="Отзыв: Благодарность за консультацию" loading="lazy"></a></figure>
+          <figure class="slide"><a href="img/review-5.jpg" target="_blank" rel="noopener" title="Открыть крупнее"><img src="img/review-5.jpg" alt="Отзыв: Пациентка о самочувствии и гемоглобине" loading="lazy"></a></figure>
+          <figure class="slide"><a href="img/review-6.jpg" target="_blank" rel="noopener" title="Открыть крупнее"><img src="img/review-6.jpg" alt="Отзыв: Пациентка о самочувствии во время лечения" loading="lazy"></a></figure>
+          </div>
+          <div class="car-dots"></div>
+          <p class="car-note">Это отзывы о врачебной практике Натальи Александровны. Программа «Постоянство ресурса» — не лечение и не медицинская услуга.</p>
+        </div>
       </div>
-      <ul class="rule-out reveal">
-        <li>низкий ферритин и анемию — даже при нормальном гемоглобине</li>
-        <li>нарушения щитовидной железы: ТТГ, при отклонении свободный Т4</li>
-        <li>дефицит витамина D и B12</li>
-        <li>нарушения обмена глюкозы</li>
-        <li>апноэ сна — если вам говорили, что вы храпите с остановками дыхания</li>
-        <li>депрессию</li>
-      </ul>
-      <div class="red-flags reveal">
-        <div class="cap">Не откладывайте визит к врачу, если есть хотя бы одно</div>
-        <p>усталость дольше шести недель без понятной причины · необъяснимое снижение веса · температура выше 37,2 °C дольше двух недель · ночная потливость · увеличенные лимфоузлы · одышка или боль в груди при обычной нагрузке · резкое ухудшение</p>
-        <p class="psy">Если вместе с отсутствием сил пропал интерес вообще ко всему, включая то, что раньше радовало, — это повод обратиться к психотерапевту. Это не слабость.</p>
-      </div>
-      <p class="closing reveal">Мы работаем с теми, у кого обследование уже пройдено и ничего не нашли. Если вы ещё не обследовались — начните с этого. <em>Мы никуда не денемся.</em></p>
     </div>
   </section>
 
@@ -566,11 +566,11 @@
   <section id="price">
     <div class="glows"><div class="glow a"></div></div>
     <div class="container">
-      <div class="label reveal"><span class="num">( 07 )</span><span class="cap">Стоимость</span></div>
+      <div class="label reveal"><span class="num">( 06 )</span><span class="cap">Стоимость</span></div>
       <div class="price-grid">
         <div class="reveal">
           <h2>Доступ <em>к программе</em></h2>
-          <p class="lead">Один раз — и навсегда. Шесть частей, ежедневный протокол, обновления программы.</p>
+          <p class="lead">Один раз — и навсегда. Шесть частей, ежедневный протокол и месяц ответов на вопросы от врача.</p>
           <p class="muted">Если пока не уверены, начните с <a href="test/index.html">бесплатного теста</a> — он покажет, в каком вы сейчас состоянии и с какой части программы вам начинать.</p>
         </div>
         <div class="tariff featured reveal">
@@ -580,9 +580,8 @@
           <ul>
             <li>Все шесть частей программы</li>
             <li>Ежедневный протокол восстановления</li>
-            <li>Первая часть занимает один вечер — дальше по силам</li>
+            <li>Ответы на вопросы от врача в течение месяца после покупки</li>
             <li>Доступ без ограничения по времени</li>
-            <li>Обновления программы — без доплаты</li>
           </ul>
           <a class="btn" id="paySelf" href="#">Получить программу</a>
           <p class="pay-note">Откроется чат в Telegram с готовым сообщением</p>
@@ -595,15 +594,14 @@
   <!-- Вопросы -->
   <section id="faq">
     <div class="container narrow">
-      <div class="label reveal"><span class="num">( 08 )</span><span class="cap">Вопросы</span></div>
+      <div class="label reveal"><span class="num">( 07 )</span><span class="cap">Вопросы</span></div>
       <h2 class="reveal">Частые <em>вопросы</em></h2>
       <div class="faq reveal">
         <details><summary>Чем это отличается от курса или марафона?</summary><p>Здесь нет видеоуроков, домашних заданий и чатов, где нужно отчитываться. Это текст, к которому можно вернуться в любой момент, и простой ежедневный протокол. Задача — не держать вас в программе, а дать понимание и режим, который работает без внешнего контроля.</p></details>
         <details><summary>Сколько времени это займёт?</summary><p>Прочитать всё можно за вечер. Внедрять — постепенно: заметные изменения самочувствия обычно появляются через три-четыре недели регулярности.</p></details>
-        <details><summary>Мне подойдёт, если у меня есть диагноз или я принимаю препараты?</summary><p>Программа не заменяет лечение. Если у вас есть установленные заболевания, вы принимаете препараты или состояние ухудшается, обсудите изменения режима со своим врачом. Если вы ещё не обследовались, начните с этого — <a href="#first-doctor">что стоит исключить</a>.</p></details>
+        <details><summary>Мне подойдёт, если у меня есть диагноз или я принимаю препараты?</summary><p>Программа не заменяет лечение. Если у вас есть установленные заболевания, вы принимаете препараты или состояние ухудшается, обсудите изменения режима со своим врачом.</p></details>
         <details><summary>С чего начать, если не понимаю, насколько всё серьёзно?</summary><p>С бесплатного теста. Он покажет уровень истощения и профиль вашего состояния, а если показатели высокие — прямо скажет, что стоит дойти до специалиста. <a href="test/index.html">Пройти тест</a></p></details>
         <details><summary>Как получить доступ?</summary><p>Нажмите «Получить программу» — откроется чат в Telegram с уже готовым сообщением, его останется только отправить. В ответ придёт ссылка на оплату, а после оплаты вас добавят в закрытую группу с программой.</p></details>
-        <details><summary>Можно ли вернуть деньги?</summary><p><span class="placeholder">[Условия возврата.]</span></p></details>
       </div>
     </div>
   </section>
@@ -665,6 +663,38 @@
     }), { rootMargin: "0px 0px -8% 0px" });
     els.forEach(el => io.observe(el));
   } else els.forEach(el => el.classList.add("in"));
+
+// ==== Карусель отзывов ====
+(() => {
+  const track = document.querySelector(".car-track");
+  if (!track) return;
+  const slides = [...track.children];
+  const dots = document.querySelector(".car-dots");
+  const count = document.querySelector(".car-count b");
+  const [prev, next] = document.querySelectorAll(".car-btn");
+  slides.forEach((_, i) => {
+    const d = document.createElement("button");
+    d.type = "button"; d.setAttribute("aria-label", "Отзыв " + (i + 1));
+    d.addEventListener("click", () => goTo(i));
+    dots.appendChild(d);
+  });
+  const current = () => Math.round(track.scrollLeft / (slides[0].offsetWidth + 16));
+  const goTo = i => track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * (slides[0].offsetWidth + 16) });
+  const update = () => {
+    const i = current();
+    count.textContent = i + 1;
+    [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+  };
+  prev.addEventListener("click", () => goTo(current() - 1));
+  next.addEventListener("click", () => goTo(current() + 1));
+  track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); goTo(current() + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current() - 1); }
+  });
+  update();
+})();
 </script>
 </body>
 </html>
