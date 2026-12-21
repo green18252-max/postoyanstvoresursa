@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#10150f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #10150f;
@@ -356,6 +356,165 @@
     .car-track { border-radius: 22px; }
     .car-btn { width: 42px; height: 42px; }
   }
+
+  /* первый экран — постер: слово с лесом внутри букв */
+  .hero-poster { --edge: 42%; --wfs: clamp(100px, 20vw, 380px); --paper: #f3f1e6; position: relative; min-height: 100vh; min-height: 100svh; height: max(100svh, 760px); padding: 0; background: var(--paper); color: var(--ink); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; }
+  .hp-photo, .hp-word { position: absolute; inset: 0; background: url("img/hero-forest.jpg") center 62% / cover no-repeat; filter: saturate(1.12) contrast(1.04); }
+  .hp-photo { clip-path: inset(var(--edge) 0 0 0); z-index: 0; }
+  .hp-photo::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 55% at 18% 84%, rgba(10,15,9,.82), rgba(10,15,9,.55) 45%, transparent 78%), radial-gradient(ellipse 30% 28% at 66% 70%, rgba(240,250,190,.55), transparent 70%), linear-gradient(180deg, rgba(219,233,138,.14) 0%, transparent 40%, rgba(16,21,15,.35) 68%, rgba(16,21,15,.92) 94%, #10150f 100%); }
+  .hp-photo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(8,16,6,.5) .8px, transparent 1.25px) 0 0 / 4px 4px; mix-blend-mode: multiply; opacity: .55; }
+  .hp-word { z-index: 1; pointer-events: none; color: transparent; -webkit-background-clip: text; background-clip: text; }
+  .hp-word--white { background: none; color: var(--paper); clip-path: inset(var(--edge) 0 0 0); z-index: 2; filter: none; }
+  .hp-word span { position: absolute; left: 0; right: 0; top: var(--edge); margin-top: -.74em; text-align: center; font-family: "Playfair Display", var(--serif); font-weight: 900; font-size: var(--wfs); line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
+  .hp-sub { position: absolute; z-index: 3; left: 0; right: 0; top: calc(var(--edge) - var(--wfs) * .62 - 64px); }
+  .hp-sub .container { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .hp-pre { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(30px, 3.6vw, 56px); line-height: 1; color: var(--ink); }
+  .hp-tag { margin: 0; font-family: var(--mono); font-size: 14px; line-height: 1.45; color: var(--ink); max-width: 230px; }
+  .hp-star { position: absolute; z-index: 3; color: var(--moss); }
+  .hp-star--top { right: 5%; top: 92px; width: 44px; height: 44px; }
+  .hp-star--path { left: calc(66% - 22px); top: 64%; width: 44px; height: 44px; color: #f6ffd6; z-index: 1; filter: drop-shadow(0 0 10px rgba(246,255,214,.95)) drop-shadow(0 0 34px rgba(219,233,138,.8)); animation: hp-breathe 5s ease-in-out infinite; }
+  @keyframes hp-breathe { 0%,100% { transform: scale(1); opacity: .95; } 50% { transform: scale(1.12); opacity: 1; } }
+  .hp-bottom { position: relative; z-index: 3; padding-bottom: 40px; color: var(--cream); display: grid; grid-template-columns: minmax(0, 600px) 1fr; gap: 32px; align-items: end; }
+  .hp-bottom .lead { text-shadow: 0 1px 2px rgba(0,0,0,.5), 0 2px 22px rgba(0,0,0,.6); margin: 0 0 26px; }
+  .hp-bottom .btns { margin: 0; }
+  .hp-foot { justify-self: end; text-align: right; color: var(--cream); opacity: .85; }
+  .h1-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nav:not(.scrolled) .logo { color: var(--ink); }
+  .nav:not(.scrolled) .nav-links a { color: rgba(18,26,18,.62); }
+  .nav:not(.scrolled) .nav-links a:hover { color: var(--ink); }
+  @media (max-width: 960px) {
+    .hp-bottom { grid-template-columns: 1fr; }
+    .hp-foot { display: none; }
+  }
+  @media (max-width: 640px) {
+    .hero-poster { --edge: 40%; --wfs: 25vw; height: max(100svh, 720px); padding: 0; }
+    .hero-poster .hp-photo, .hero-poster .hp-word:not(.hp-word--white) { background-image: url("img/hero-forest-m.jpg"); }
+    .hp-tag { font-size: 12px; max-width: 150px; }
+    .hp-star--top { width: 34px; height: 34px; right: 20px; top: 132px; }
+    .hp-star--path { width: 30px; height: 30px; left: calc(72% - 15px); top: 52%; }
+    .hp-bottom { padding-bottom: 28px; }
+    .hp-bottom .lead { font-size: 16px; margin-bottom: 20px; }
+    .hp-photo::before { background: linear-gradient(180deg, transparent 0%, rgba(10,15,9,.45) 30%, rgba(10,15,9,.8) 62%, #10150f 100%); }
+  }
+
+  /* ===== стиль постера для всего сайта: бумага, тяжёлая антиква, лес в буквах ===== */
+  :root {
+    --paper: #f3f1e6; --bg: #f3f1e6; --bg-2: #e9e6d6;
+    --cream: #121a12; --muted: #555d4c; --lime: #3e5a22;
+    --line: rgba(18,26,18,.16); --line-strong: rgba(18,26,18,.55);
+    --btn: #dbe98a; --display: "Playfair Display", Georgia, serif;
+  }
+  .dark { --cream: #ece7cd; --muted: #bcbfa8; --lime: #dbe98a; --line: rgba(236,231,205,.2); --line-strong: rgba(236,231,205,.55); color: var(--cream); }
+  body { background: var(--paper); color: var(--cream); }
+  body::after { mix-blend-mode: multiply; opacity: .07; filter: invert(1); }
+  .glows { display: none; }
+
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.025em; line-height: 1; }
+  h2 { font-size: clamp(38px, 5.6vw, 76px); }
+  h2 em, h1 em { font-weight: 700; font-style: italic; }
+  h3 { font-weight: 700; letter-spacing: -.01em; }
+
+  .btn { background: var(--btn); color: #121a12; }
+  .btn:hover { box-shadow: 0 10px 34px rgba(62,90,34,.25); }
+  .btn.ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+  .btn.ghost:hover { color: var(--cream); box-shadow: inset 0 0 0 1.5px var(--cream); }
+  .pill { border-color: var(--line-strong); color: var(--cream); }
+
+  .nav.scrolled { background: rgba(243,241,230,.86); border-color: var(--line); }
+  .nav .logo, .nav.scrolled .logo { color: #121a12; }
+  .nav-links a { color: rgba(18,26,18,.62); }
+  .nav-links a:hover { color: #121a12; }
+
+  /* подписи разделов в духе «WAEL.RCH | 15/10/2025 | POSTER DESIGN» */
+  .label { gap: 12px; }
+  .label .num { color: var(--cream); font-weight: 500; }
+  .label .num::after { content: "|"; margin-left: 12px; opacity: .45; }
+  .label .cap { color: var(--cream); font-weight: 500; }
+  .label::after { background: var(--line-strong); opacity: .5; }
+
+  /* лес внутри букв и цифр */
+  .forest-text, .module .n, .format b, .test-facts b {
+    background: linear-gradient(rgba(14,24,10,.38), rgba(14,24,10,.38)), url("img/hero-forest-m.jpg") center 55% / cover; -webkit-background-clip: text; background-clip: text; color: transparent;
+    font-family: var(--display); font-weight: 900; font-style: normal;
+  }
+
+  /* постеры-фото: лес, зерно-растр, затемнение */
+  .poster-photo { position: relative; isolation: isolate; overflow: hidden; background: #10150f; }
+  .poster-photo::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("img/forest-2.jpg") center / cover; filter: saturate(1.1); }
+  .poster-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle, rgba(8,16,6,.55) .8px, transparent 1.25px) 0 0 / 4px 4px, linear-gradient(180deg, rgba(10,15,9,.55), rgba(10,15,9,.72)); }
+
+  /* узнаёте себя */
+  .quotes span { font-family: var(--display); font-weight: 600; border-color: var(--line-strong); }
+  .quotes span:nth-child(2n) { color: #121a12; background: var(--btn); border-color: var(--btn); }
+  .col p { color: var(--muted); }
+  .col { border-top-color: var(--line-strong); }
+
+  /* цитата-постер */
+  .quote-big { padding: 180px 0; }
+  .quote-big blockquote { font-family: var(--display); font-style: italic; font-weight: 600; letter-spacing: -.015em; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+  .quote-big blockquote b { font-style: normal; font-weight: 900; }
+  .quote-big .star { color: #f6ffd6; filter: drop-shadow(0 0 10px rgba(246,255,214,.9)) drop-shadow(0 0 30px rgba(219,233,138,.7)); }
+
+  /* программа */
+  .modules { border-top-color: var(--line-strong); }
+  .module .n { font-size: 96px; line-height: .85; }
+  .module:hover { background: linear-gradient(90deg, rgba(62,90,34,.07), transparent); }
+  .get .star { color: var(--lime); width: 26px; height: 26px; }
+  .get b { font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: -.01em; }
+  .format { border-left-color: var(--line-strong); }
+  .format > div { border-right-color: var(--line-strong); }
+  .format b { font-size: clamp(44px, 4.6vw, 66px); letter-spacing: -.03em; white-space: nowrap; }
+
+  /* тест — постер с лесом */
+  .test-cta.poster-photo { background: #10150f; color: var(--cream); }
+  .test-cta.poster-photo::before { background-image: url("img/hero-forest.jpg"); background-position: center 60%; }
+  .test-cta .cap { color: var(--muted); }
+  .test-cta h2 { font-size: clamp(46px, 6.2vw, 92px); }
+  .test-cta h2 em { color: var(--lime); }
+  .test-cta p { color: var(--cream); }
+  .test-cta .under-btn { color: var(--muted) !important; }
+  .test-facts li { border-bottom-color: var(--line); }
+  .test-facts li:last-child { color: var(--muted); }
+  .test-facts b { background: none; color: var(--lime); }
+
+  /* врач и отзывы */
+  .photo-wrap .star { color: var(--lime); }
+  .photo { border-color: var(--line-strong); }
+  .doc-cap b { font-family: var(--display); font-weight: 700; font-size: 22px; }
+  .car-head .cap { color: var(--cream); }
+  .car-btn { border-color: var(--line-strong); color: var(--cream); }
+  .car-btn:hover:not(:disabled) { background: #121a12; color: var(--paper); border-color: #121a12; }
+  .slide { background: rgba(18,26,18,.05); border-color: var(--line); }
+  .slide img { box-shadow: 0 16px 40px rgba(18,26,18,.18); }
+  .car-dots button { background: rgba(18,26,18,.22); }
+  .car-dots button.on { background: #121a12; }
+  .car-count b { color: var(--cream); }
+
+  /* стоимость */
+  .tariff.featured { background: linear-gradient(165deg, #34472a 0%, #1a2418 55%, #121a12 100%); border-color: transparent; box-shadow: 0 30px 80px rgba(18,26,18,.25); backdrop-filter: none; }
+  .tariff .price { font-family: var(--display); font-weight: 900; }
+  .tariff h3 { font-size: 32px; }
+  .tariff .pill.lime { border-color: var(--lime); color: var(--lime); }
+  .tariff li::before { color: var(--lime); }
+
+  /* вопросы */
+  .faq { border-top-color: var(--line-strong); }
+  summary { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -.01em; }
+  summary::after { color: var(--lime); }
+
+  /* финал — постер */
+  .final.poster-photo::before { background-image: url("img/hero-forest.jpg"); background-position: center 70%; }
+  .final .star { color: #f6ffd6; filter: drop-shadow(0 0 10px rgba(246,255,214,.9)) drop-shadow(0 0 30px rgba(219,233,138,.7)); }
+  .final h2 { font-size: clamp(36px, 5.6vw, 80px); text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+
+  footer { background: var(--paper); border-top: 1px solid var(--line-strong); }
+  footer a { color: var(--cream); }
+  .placeholder { background: rgba(62,90,34,.12); color: var(--lime); border-bottom-color: rgba(62,90,34,.5); }
+
+  @media (max-width: 640px) {
+    .module .n { font-size: 64px; }
+    .quote-big { padding: 120px 0; }
+  }
 </style>
 <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
@@ -391,35 +550,28 @@
 <main id="top">
 
   <!-- Первый экран -->
-  <section class="hero">
-    <div class="glows"><div class="glow a"></div><div class="glow b"></div><div class="glow c"></div></div>
-    <div class="container hero-inner">
-      <div class="corners">
-        <div class="cap">Проект о нервной системе<br>и восстановлении</div>
-        <div class="cap">Ритм · сон · питание<br>эмоции · ежедневный протокол</div>
+  <section class="hero hero-poster">
+    <h1 class="h1-hidden">Постоянство ресурса</h1>
+    <div class="hp-photo" aria-hidden="true"></div>
+    <div class="hp-word" aria-hidden="true"><span>ресурса</span></div>
+    <div class="hp-word hp-word--white" aria-hidden="true"><span>ресурса</span></div>
+    <span class="star hp-star hp-star--path" aria-hidden="true"><svg><use href="#star"/></svg></span>
+    <span class="star hp-star hp-star--top" aria-hidden="true"><svg><use href="#star"/></svg></span>
+    <div class="hp-sub" aria-hidden="true">
+      <div class="container">
+        <div class="hp-pre">Постоянство</div>
+        <p class="hp-tag">Как проснуться не&nbsp;уставшей</p>
       </div>
-      <h1 class="title">
-        <span class="l1">Постоянство</span>
-        <span class="l2"><span class="pill">проснуться не уставшей</span>ресурса</span>
-      </h1>
-      <div class="hero-bottom">
-        <div>
-          <p class="lead">Ровная энергия — это не случайность, а результат здорового ритма и режима. Как выстроить свой режим так, чтобы нервная система успевала восстанавливаться, а сил хватало на работу, отношения и жизнь каждый день, а не только после отпуска.</p>
-          <div class="btns">
-            <a class="btn" href="test/index.html">Бесплатный тест — 7 минут</a>
-            <a class="btn ghost" href="#price">Получить программу</a>
-          </div>
-        </div>
-        <div class="stars-col" aria-hidden="true">
-          <span class="star"><svg><use href="#star"/></svg></span><i></i>
-          <span class="star"><svg><use href="#star"/></svg></span><i></i>
-          <span class="star"><svg><use href="#star"/></svg></span>
+    </div>
+    <div class="container hp-bottom dark">
+      <div>
+        <p class="lead">Ровная энергия — это не случайность, а результат здорового ритма и режима. Как выстроить свой режим так, чтобы нервная система успевала восстанавливаться, а сил хватало на работу, отношения и жизнь каждый день, а не только после отпуска.</p>
+        <div class="btns">
+          <a class="btn" href="test/index.html">Бесплатный тест — 7 минут</a>
+          <a class="btn ghost" href="#price">Получить программу</a>
         </div>
       </div>
-      <div class="hero-foot">
-        <div class="cap">↓ Листайте</div>
-        <div class="cap">Ресурс восстанавливается благодаря условиям<br>внешней среды, которыми вы можете управлять</div>
-      </div>
+      <div class="cap hp-foot">— Ресурс восстанавливается благодаря условиям<br>внешней среды, которыми вы можете управлять —</div>
     </div>
   </section>
 
@@ -447,7 +599,7 @@
     </div>
   </section>
 
-  <section class="quote-big">
+  <section class="quote-big poster-photo dark">
     <div class="glows"><div class="glow a"></div><div class="glow b"></div></div>
     <div class="container reveal">
       <span class="star"><svg><use href="#star"/></svg></span>
@@ -501,13 +653,13 @@
   <!-- Тест -->
   <section style="padding-top:0">
     <div class="container">
-      <div class="test-cta reveal">
+      <div class="test-cta poster-photo dark reveal">
         <div class="glow a"></div>
         <div>
           <div class="cap">( Бесплатно ) · Тест на состояние нервной системы</div>
           <h2>С чего начать <em>именно вам?</em></h2>
           <p>Тест покажет уровень истощения, в каком режиме сейчас работает ваша нервная система и что стоит сделать в первую очередь.</p>
-          <div class="btns"><a class="btn dark" href="test/index.html">Пройти тест →</a></div>
+          <div class="btns"><a class="btn" href="test/index.html">Пройти тест →</a></div>
           <p class="under-btn">Без регистрации. Короткий результат — сразу на экране.</p>
         </div>
         <ul class="test-facts">
@@ -573,8 +725,8 @@
           <p class="lead">Один раз — и навсегда. Шесть частей, ежедневный протокол и месяц ответов на вопросы от врача.</p>
           <p class="muted">Если пока не уверены, начните с <a href="test/index.html">бесплатного теста</a> — он покажет, в каком вы сейчас состоянии и с какой части программы вам начинать.</p>
         </div>
-        <div class="tariff featured reveal">
-          <div class="top"><span class="pill lime">Программа</span><span class="cap" style="color:var(--lime)">✦ Доступ навсегда</span></div>
+        <div class="tariff featured dark reveal">
+          <div class="top"><span class="pill lime">Программа</span><span class="cap" style="color:var(--lime)">Доступ навсегда</span></div>
           <h3>Постоянство ресурса</h3>
           <div class="price">2 999 <span>₽</span></div>
           <ul>
@@ -606,7 +758,7 @@
     </div>
   </section>
 
-  <section class="final">
+  <section class="final poster-photo dark">
     <div class="glows"><div class="glow a"></div></div>
     <div class="container reveal">
       <span class="star" style="width:34px;height:34px;margin-bottom:28px"><svg><use href="#star"/></svg></span>
@@ -625,12 +777,10 @@
     <div>
       <a class="logo" href="#top">Постоянство ресурса</a>
       <p>Материалы проекта носят информационный характер, не являются медицинской услугой, не ставят диагнозов и не заменяют консультацию врача.</p>
-      <p><span class="placeholder">[ИП или самозанятый: ФИО, ИНН]</span></p>
     </div>
     <div>
       <p><a href="privacy.html">Политика конфиденциальности</a></p>
-      <p><a href="#">Договор-оферта</a> <span class="placeholder">[ссылка]</span></p>
-      <p><span class="placeholder">[Email или Telegram для связи]</span></p>
+      <p>Связь: <a href="https://t.me/kseniadrozdova" target="_blank" rel="noopener">Telegram @kseniadrozdova</a></p>
     </div>
   </div>
 </footer>

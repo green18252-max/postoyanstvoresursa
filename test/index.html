@@ -6,7 +6,7 @@
 <title>Тест: в каком состоянии ваша нервная система — Постоянство ресурса</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#10150f">
 <style>
   :root {
@@ -213,6 +213,58 @@
     .bar-track { background: #eee; }
     .bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
+
+  /* ===== стиль постера, как на главной ===== */
+  :root {
+    --bg: #f3f1e6; --card: rgba(255,255,248,.6); --ink: #121a12; --muted: #555d4c;
+    --line: rgba(18,26,18,.16); --accent: #3e5a22; --accent-ink: #f3f1e6; --accent-soft: rgba(62,90,34,.1);
+    --field: rgba(18,26,18,.025); --lime: #dbe98a;
+    --g: #5f9140; --y: #c9a22a; --o: #d0782f; --r: #c0503f;
+    --display: "Playfair Display", Georgia, serif;
+  }
+  body::before { display: none; }
+  body::after { mix-blend-mode: multiply; opacity: .07; filter: invert(1); }
+  .card { border-color: rgba(18,26,18,.2); box-shadow: 0 20px 60px rgba(18,26,18,.06); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  h1, h2, h3, .q-title { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; }
+  h1 { font-size: 44px; line-height: 1; }
+  h3 { font-weight: 700; font-size: 24px; }
+  .q-title { font-weight: 700; font-size: 26px; line-height: 1.2; }
+  .subtitle { font-family: var(--display); font-weight: 700; color: var(--accent); }
+  .eyebrow, .counter { color: var(--ink); }
+  .home-link { font-family: var(--display); font-weight: 700; }
+  .btn { background: var(--lime); color: #121a12; }
+  .btn:hover { box-shadow: 0 10px 30px rgba(62,90,34,.25); }
+  .btn.secondary { color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(18,26,18,.35); }
+  .progress > i { box-shadow: none; }
+  .opt:hover, .anchor:hover, .scale button:hover { border-color: rgba(18,26,18,.4); }
+  .opt .dot, .anchor .badge { border-color: rgba(18,26,18,.35); }
+  .anchor, .anchor .badge { background: rgba(255,255,248,.7); }
+  .anchor.selected { background: rgba(62,90,34,.09); }
+  .anchor.near { border-color: rgba(62,90,34,.4); }
+  .gdot { border-color: rgba(18,26,18,.3); }
+  .glabel { color: #7a806e; }
+  .between.selected .gdot { box-shadow: 0 0 0 4px var(--accent-soft); }
+  .block-num {
+    font-family: var(--display); font-style: normal; font-weight: 900; font-size: 120px; line-height: .85;
+    background: linear-gradient(rgba(14,24,10,.38), rgba(14,24,10,.38)), url("../img/hero-forest-m.jpg") center 55% / cover;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .flag { background: rgba(192,80,63,.08); border-color: rgba(192,80,63,.45); color: var(--ink); }
+  .flag h4 { color: var(--r); }
+  .extra.good { border-color: var(--g); }
+  .gate { border-color: rgba(62,90,34,.3); }
+
+  /* блок продукта — постер с лесом */
+  .product {
+    --ink: #ece7cd; --muted: #bcbfa8; --accent: #dbe98a; --line: rgba(236,231,205,.2);
+    position: relative; isolation: isolate; overflow: hidden; color: var(--ink);
+    background: #10150f; border: 0; padding: 34px 28px;
+  }
+  .product::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("../img/hero-forest.jpg") center 60% / cover; }
+  .product::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle, rgba(8,16,6,.55) .8px, transparent 1.25px) 0 0 / 4px 4px, linear-gradient(180deg, rgba(10,15,9,.68), rgba(10,15,9,.82)); }
+  .product h3 { font-size: 30px; color: var(--accent); }
+  @media (max-width: 420px) { h1 { font-size: 36px; } .block-num { font-size: 96px; } .product { padding: 28px 20px; } }
+  @media print { .product { color: #222; } .product::before, .product::after { display: none; } .block-num { color: #3e5a22; background: none; } }
 </style>
 </head>
 <body>
@@ -734,8 +786,8 @@ function renderResult() {
       <ol class="clean">${t.steps.map(st => `<li>${esc(st)}</li>`).join("")}</ol>
       <div class="product">
         <h3>Постоянство ресурса</h3>
-        <p>Три шага выше — это вершина. Под ними есть устройство: как работает цикл возбуждения и торможения, почему сон оказывается корнем всего остального, какими сигналами вы говорите телу, что можно восстанавливаться, и в каком порядке это выстраивается, чтобы держалось.</p>
-        <p>«Постоянство ресурса» — это проект, созданный совместно с врачом интегративной медицины: как устроена нервная система, сон и биоритмы, питание, эмоции и состояния, а в конце — сборка всего в простой ежедневный протокол. Доступ навсегда — 2 999 ₽.</p>
+        <p>Три шага выше — это вершина. Под ними есть устройство: как работает цикл возбуждения и торможения, почему сон оказывается корнем всего остального, какими сигналами вы говорите телу, что можно восстанавливаться, и в каком порядке это выстраивается, чтобы работало.</p>
+        <p>«Постоянство ресурса» — это проект, созданный совместно с врачом интегративной медицины: как устроена нервная система, сон и биоритмы, питание, эмоции и состояния, а в конце — сборка всего в простой ежедневный протокол. Доступ навсегда —&nbsp;2&nbsp;999&nbsp;₽.</p>
         ${CONFIG.productUrl ? `<a class="btn" href="${esc(CONFIG.productUrl)}" id="toProduct">Посмотреть программу</a>` : ""}
       </div>
     </div>`;

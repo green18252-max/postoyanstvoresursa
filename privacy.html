@@ -5,43 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Политика конфиденциальности — Постоянство ресурса</title>
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; background: #f6f3ee; color: #23262b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 17px; line-height: 1.6; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
-  a { color: #3d6354; }
-  h1 { font-size: 32px; line-height: 1.2; }
-  h2 { font-size: 21px; margin-top: 32px; }
-  .warn { background: #fff6dc; border-radius: 12px; padding: 14px 18px; font-size: 15px; }
-  .placeholder { background: #fff6dc; padding: 0 4px; border-radius: 4px; }
+  :root { --paper: #f3f1e6; --ink: #121a12; --muted: #555d4c; --green: #3e5a22; --line: rgba(18,26,18,.16); --line-strong: rgba(18,26,18,.32); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Manrope", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 17px; line-height: 1.65; }
+  a { color: var(--green); }
+  .top { border-bottom: 1px solid var(--line); }
+  .top .in { max-width: 820px; margin: 0 auto; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; }
+  .back { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 56px 24px 80px; }
+  .label { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 18px; }
+  .label span { opacity: .45; margin: 0 10px; }
+  h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 800; font-size: clamp(38px, 7vw, 68px); line-height: 1; letter-spacing: -.025em; margin: 0 0 40px; }
+  h1 em { font-style: italic; font-weight: 700; color: var(--green); }
+  h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 24px; letter-spacing: -.01em; margin: 40px 0 10px; padding-top: 24px; border-top: 1px solid var(--line-strong); }
+  p { margin: 0 0 12px; }
+  .date { margin-top: 48px; color: var(--muted); font-size: 14px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <p><a href="index.html">← Постоянство ресурса</a></p>
-  <h1>Политика конфиденциальности</h1>
-  <p class="warn"><b>Черновик.</b> Это заготовка структуры. Перед публикацией текст нужно согласовать с юристом и заполнить все поля, выделенные жёлтым. Если вы работаете в России, оператор персональных данных также должен уведомить Роскомнадзор.</p>
+<header class="top"><div class="in">
+  <a class="logo" href="index.html">Постоянство ресурса</a>
+  <a class="back" href="index.html">← На главную</a>
+</div></header>
+<main class="wrap">
+  <div class="label">( док )<span>|</span>Постоянство ресурса</div>
+  <h1>Политика <em>конфиденциальности</em></h1>
 
   <h2>1. Кто обрабатывает данные</h2>
-  <p>Оператор: <span class="placeholder">[ФИО / ИП, ИНН, адрес, email для обращений]</span>.</p>
+  <p>Проект «Постоянство ресурса». Связь по любым вопросам о данных — в Telegram: <a href="https://t.me/kseniadrozdova" target="_blank" rel="noopener">@kseniadrozdova</a>.</p>
 
   <h2>2. Какие данные мы собираем</h2>
-  <p>Адрес электронной почты, который вы указываете, чтобы получить полный разбор результата теста, и номер профиля, полученного в тесте (один из семи).</p>
-  <p>Ответы на вопросы теста и баллы по шкалам рассчитываются в вашем браузере и не передаются вместе с email.</p>
-  <p>Обезличенная статистика посещений через <span class="placeholder">[Яндекс Метрика]</span>.</p>
+  <p>Сайт не собирает персональных данных: на нём нет форм, а ответы бесплатного теста хранятся только в вашем браузере и никуда не отправляются.</p>
+  <p>Если вы пишете нам в Telegram, мы видим ваше имя и имя пользователя в Telegram, а также то, что вы сами сообщаете в переписке.</p>
+  <p>Данные об оплате обрабатывает АО «ТБанк» как платёжный сервис. Данные банковской карты нам не передаются.</p>
 
   <h2>3. Зачем</h2>
-  <p>Чтобы отправить вам разбор результата и материалы проекта «Постоянство ресурса», а также информацию о проекте, если вы дали на это согласие.</p>
+  <p>Чтобы ответить на ваше обращение, принять оплату и открыть доступ к программе «Постоянство ресурса».</p>
 
   <h2>4. Сколько храним и как удалить</h2>
-  <p><span class="placeholder">[Срок хранения]</span>. Чтобы удалить свои данные или отписаться от рассылки, напишите на <span class="placeholder">[email]</span> или нажмите «Отписаться» в любом письме.</p>
+  <p>Переписку храним, пока у вас есть доступ к программе. Чтобы удалить свои данные или отозвать согласие, напишите нам в Telegram.</p>
 
   <h2>5. Кому передаём</h2>
-  <p>Сервису email-рассылки <span class="placeholder">[название]</span> — только для отправки писем. Больше никому.</p>
+  <p>Третьим лицам данные не передаются, кроме банка — для проведения оплаты.</p>
 
   <h2>6. Ваши права</h2>
   <p>Вы можете запросить, какие данные о вас хранятся, исправить их, отозвать согласие и потребовать удаления.</p>
 
-  <p style="margin-top:40px;color:#6b6f76;font-size:14px">Редакция от <span class="placeholder">[дата]</span></p>
-</div>
+  <p class="date">Редакция от 21 декабря 2026 года</p>
+</main>
 </body>
 </html>
